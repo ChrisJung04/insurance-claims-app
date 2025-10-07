@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Tyler Skipworth">
+    <!-- add other names-->
+    <meta name="description" content="group project">
+    <meta name="keywords" content="time capsule">
+    <!-- add relevent keywords -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Group Project</title>
+    <!-- change if come up with more unique name for site -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="img/inventory.png">
+</head>
+
+<!-- 
+look into sticky navbar, might consider
+https://www.w3schools.com/howto/howto_js_navbar_sticky.asp
+-->
+
+<body>
+	<header class="header">
+		<h1>House Inventory Manager</h1>
+		<nav>
+			<ul class="nav-class">
+				<li><a href="index.html">Home</a></li>
+				<li><a href="login.html">Login</a></li>
+				<!-- <li><a href="dashboard.html">Customer Dashboard</a></li>
+				<li><a href="management.html">Item Management </a></li> -->
+				<li><a href="help.html">Help/FAQ</a></li>
+				<li><a href="about.html">Contact/About</a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<br><br>
+
+	<div class="login-container">
+	
+	<h1>Sign Up</h1>
+
+		<form id="signupForm">
+			<label for="email">Email</label>
+			<input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+			<label for="user">Username</label>
+			<input type="text" id="user" name="userName" placeholder="Choose a username" required>
+
+			<label for="password">Password</label>
+			<input type="password" id="password" name="password" placeholder="Enter a password" required>
+
+			<label for="passwordRepeat">Repeat Password</label>
+			<input type="password" id="passwordRepeat" name="password-repeat" placeholder="Repeat your password" required>
+
+			<input type="submit" value="Create Account">
+	</form>
+
+	<p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+	<footer class="footer">
+  		<p>Group 4's Project</p>
+  	</footer>
+  </body>
+  </html>
