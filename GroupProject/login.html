@@ -12,6 +12,7 @@
     <!-- change if come up with more unique name for site -->
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="img/inventory.png">
+	  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <!-- 
@@ -19,43 +20,35 @@ look into sticky navbar, might consider
 https://www.w3schools.com/howto/howto_js_navbar_sticky.asp
 -->
 
-<body>
-	<header class="header">
-		<h1>House Inventory Manager</h1>
-		<nav>
-			<ul class="nav-class">
-				<li><a href="index.html">Home</a></li>
-				<li><a href="#">Login</a></li>
-				<!-- <li><a href="dashboard.html">Customer Dashboard</a></li>
-				<li><a href="management.html">Item Management </a></li> -->
-				<li><a href="help.html">Help/FAQ</a></li>
-				<li><a href="about.html">Contact/About</a></li>
-			</ul>
-		</nav>
-	</header>
+  <!-- Navbar -->
+  <nav>
+    <h1>HomeSecure Inventory</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="signup.html">Sign Up</a></li>
+    </ul>
+  </nav>
 
-	<br><br>
+  <!-- Login Form Section -->
+  <section class="form-section">
+    <h2>Login to Your Account</h2>
+    <form class="auth-form" action="#" method="POST">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
 
-	<div class="login-container">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required />
 
-	<h1>Login</h1>
+      <button type="submit" class="btn">Login</button>
 
-	<form id="loginForm">
-		<label for="user">Username</label>
-		<input type="text" id="user" name="userName" placeholder="Enter your username" required>
+      <p class="form-footer">Don't have an account? <a href="signup.html">Sign up here</a>.</p>
+    </form>
+  </section>
 
-		<label for="password">Password</label>
-		<input type="password" id="password" name="userPass" placeholder="Enter your password" required>
-		
-		<input type="submit" value="Login">
-	</form>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 HomeSecure Inventory. All Rights Reserved.</p>
+  </footer>
 
-	<p>Don't have an account? <a href="signup.html">Sign Up</a></p>
-</div>
-
-	<footer class="footer">
-  		<p>Group 4's Project</p>
-  	</footer>
-  	
-  </body>
-  </html>
+</body>
+</html>
