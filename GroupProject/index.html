@@ -12,6 +12,8 @@
     <!-- change if come up with more unique name for site -->
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="img/inventory.png">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 
 <!-- 
@@ -20,74 +22,79 @@ https://www.w3schools.com/howto/howto_js_navbar_sticky.asp
 -->
 
 <body>
-	<header class="header">
-		<h1>House Inventory Manager</h1>
-		<nav>
-			<ul class="nav-class">
-				<li><a href="#">Home</a></li>
-				<li><a href="login.html">Login</a></li>
-				<li><a href="custDashboard.html">Customer Dashboard</a></li>
-				<!-- <li><a href="management.html">Item Management </a></li> -->
-				<li><a href="help.html">Help/FAQ</a></li>
-				<li><a href="about.html">Contact/About</a></li>
-			</ul>
-		</nav>
-	</header>
+    <!-- Navbar -->
+    <nav>
+        <h1>HomeSecure Inventory</h1>
+        <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+        </ul>
+    </nav>
 
-	<br><br>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2>Securely Manage Your Home Inventory</h2>
+        <p>Track your items, upload receipts/photos, and manage insurance claims with ease.</p>
+        <button class="btn" onclick="window.location.href='#login'">Get Started</button>
+    </section>
 
-	<section class="start">
-		<h2>Add tagline here</h2>
-		<p>
-			This is where I'd type a description of the site
-		</p>
-		<button onclick="window.location.href='login.html'">Login</button>
-		<button onclick="window.location.href='signup.html'">Get Started</button>
-	</section>
+    <!-- Mission Section -->
+    <section class="mission">
+        <h2>Our Mission</h2>
+        <p>At HomeSecure Inventory, our mission is to empower homeowners with an easy-to-use platform to securely manage their possessions, streamline insurance claims, and provide transparency throughout the claims process. We aim to protect what matters most to you, while simplifying communication between customers, agents, and supervisors.</p>
+    </section>
 
-	<section class="features">
-		<h3>Manage Your Inventory</h3>
-		<div class="features-list">
-      		
-      		<div class="feature">
-        		<p>
-        			Upload photos and recipts for your household items
-        		</p>
-      		</div>
-      		
-      		<div class="feature">
-        		<p>
-        			Store insurance policy details
-        		</p>
-      		</div>
-      		
-      		<div class="feature">
-        		<p>
-        			File claims easily with supporing documents
-        		</p>
-      		</div>
-      		
-    	</div>
-  	</section>
+    <!-- Fun Stats Section -->
+<section id="fun-stats">
+    <h2>Fun Facts About HomeSecure Inventory</h2>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:2rem;">
+        <div class="stat-circle">
+            <h3>#1</h3>
+            <p>Inventory System</p>
+        </div>
+        <div class="stat-circle">
+            <h3>15,000+</h3>
+            <p>Users Worldwide</p>
+        </div>
+        <div class="stat-circle">
+            <h3>#1</h3>
+            <p>Startup of Oxford</p>
+        </div>
+    </div>
+</section>
 
-  	<section class="start">
+    <!-- Why Choose Section -->
+<section id="why-choose">
+    <h2>Why Choose HomeSecure Inventory?</h2>
+    <p>
+        HomeSecure Inventory provides homeowners with a secure, easy-to-use platform to manage their possessions and insurance claims. Key advantages include:
+    </p>
 
-  		<h3>Need help getting started? Visit our FAQ.</h3>
-		<button onclick="window.location.href='help.html'">FAQ</button>
+    <div class="why-choose-features">
+        <div class="why-choose-card">
+            <h3>Organized Inventory Management</h3>
+            <p>Track all your household items with receipts and photos, making it easy to maintain a complete and accurate inventory.</p>
+        </div>
+        <div class="why-choose-card">
+            <h3>Streamlined Claims Process</h3>
+            <p>Submit and monitor insurance claims easily with real-time updates and direct communication with agents.</p>
+        </div>
+        <div class="why-choose-card">
+            <h3>Secure & Transparent</h3>
+            <p>All your data and claims are securely stored. Supervisors can monitor agent actions, ensuring transparency.</p>
+        </div>
+        <div class="why-choose-card">
+            <h3>Flexible Support & Guidance</h3>
+            <p>Get assistance from our team for claims, inventory management tips, or technical guidance whenever needed.</p>
+        </div>
+    </div>
 
-	</section>
+    <p class="why-choose-footer-note">
+        **Features and advantages mentioned are estimates for informational purposes only. Actual functionality, availability, and results may vary depending on user activity and account setup.
+    </p>
+</section>
 
-
-  	<br><br>
-
-  	<footer class="footer">
-  		<p>Group 4's Project</p>
-  	</footer>
-
-</body>
-</html>
-
-
-
-
-
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 HomeSecure Inventory. All Rights Reserved.</p>
+    </footer>
