@@ -52,6 +52,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       alert(`Welcome, ${name}! Your account has been created.`);
       form.reset();
+
+      window.location.replace("login.html");
       
     } catch (err) {
       console.error("Signup error:", err);
