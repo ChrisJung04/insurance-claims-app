@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeSecure Inventory | Customer Dashboard</title>
+  <style>
+    /* === GLOBAL === */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f8fafc;
+      color: #333;
+    }
+
+    /* === SIDEBAR === */
+    .sidebar {
+      width: 250px;
+      background-color: #0f172a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1rem;
+    }
+
+    .sidebar h2 {
+      color: #38bdf8;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .nav-links {
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.7rem 1rem;
+      display: block;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background-color: #1e293b;
+      color: #38bdf8;
+    }
+
+    /* === MAIN CONTENT === */
+    .main-content {
+      flex-grow: 1;
+      padding: 2rem 3rem;
+      overflow-y: auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .topbar h1 {
+      font-size: 1.6rem;
+      color: #0f172a;
+    }
+
+    .user-info {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* === DASHBOARD CARDS === */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      padding: 1.5rem;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .card h3 {
+      color: #0077b6;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* === SECTION TITLES === */
+    h2.section-title {
+      margin-bottom: 1rem;
+      color: #0f172a;
+      font-size: 1.3rem;
+    }
+
+    /* === TABLE STYLE === */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      margin-bottom: 2rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f8fafc;
+    }
+    
+  
+    .message-container {
+        background-color: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        min-height: 300px;
+        margin-bottom: 2rem;
+    }
+
+    .message {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border-radius: 8px;
+    }
+
+    .customer-message {
+        background-color: #e2f2ff; /* Light blue */
+        text-align: right;
+        margin-left: 20%;
+    }
+
+    .agent-message {
+        background-color: #f0f0f0; 
+        text-align: left;
+        margin-right: 20%;
+    }
+
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <h2>HomeSecure</h2>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Dashboard</a></li>
+      <li><a href="messages.html" target="_blank">View Agent Messages</a></li>
+      <li><a href="#">View Claims</a></li>
+      <li><a href="#">Claim Your Item</a></li>
+      <li><a href="track-claim.html" target="_blank">Track Your Claim</a></li>
+      <li><a href="#">Policy Details</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <h1>Welcome back, Bisma!</h1>
+      <div class="user-info">Customer Dashboard</div>
+    </div>
+    
+    <div class="cards">
+      <div class="card">
+        <h3>Pending Claims</h3>
+        <p><strong>2</strong> awaiting approval</p>
+      </div>
+      <div class="card">
+        <h3>Approved Claims</h3>
+        <p><strong>5</strong> completed successfully</p>
+      </div>
+      <div class="card">
+        <h3>Uploaded Items</h3>
+        <p><strong>18</strong> insured items</p>
+      </div>
+      <div class="card">
+        <h3>Active Policies</h3>
+        <p><strong>3</strong> active insurance policies</p>
+      </div>
+    </div>
+
+
+    <h2 class="section-title">Claim Status</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Claim ID</th>
+          <th>Item</th>
+          <th>Status</th>
+          <th>Date Filed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#00125</td>
+          <td>Kitchen Flood Damage</td>
+          <td>Under Review</td>
+          <td>2025-09-20</td>
+        </tr>
+        <tr>
+          <td>#00124</td>
+          <td>TV Fire Damage</td>
+          <td>Approved </td>
+          <td>2025-08-15</td>
+        </tr>
+        <tr>
+          <td>#00122</td>
+          <td>Broken Window</td>
+          <td>Rejected </td>
+          <td>2025-07-30</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    
+    <h2 class="section-title" id="agent-messages-view">Agent Messages</h2>
+    <div class="message-container">
+        <div class="message agent-message">
+            <p><strong>Agent Sarah:</strong> Thank you for submitting Claim #00125. We have received your documents and will start the review process shortly.</p>
+            <small>2025-09-21 10:30 AM</small>
+        </div>
+        <div class="message customer-message">
+            <p><strong>Bisma:</strong> Thanks, Sarah. Is there anything else you need from me regarding the kitchen flood photos?</p>
+            <small>2025-09-21 11:15 AM</small>
+        </div>
+        <div class="message agent-message">
+            <p><strong>Agent Sarah:</strong> Not at this time. We'll reach out if any further information is required. You can track the status above!</p>
+            <small>2025-09-21 02:45 PM</small>
+        </div>
+        
+        <p style="text-align: center; margin-top: 2rem;"><a href="#" style="color: #0077b6; text-decoration: none; font-weight: 600;">Start New Message</a></p>
+    </div>
+    <footer>
+      © 2025 HomeSecure Inventory — All Rights Reserved
+    </footer>
+  </main>
+
+</body>
+</html>
+```
