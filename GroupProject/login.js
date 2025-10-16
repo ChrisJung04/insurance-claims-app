@@ -36,6 +36,8 @@ document.addEventListener("DOMContentLoaded", () => {
       alert(`Welcome back, ${user.email}!`);
       form.reset();
 
+      window.location.replace("index.html");
+
 
     } catch (error) {
       console.error("Login error:", error);
