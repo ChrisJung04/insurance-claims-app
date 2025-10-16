@@ -26,8 +26,32 @@ nav {
     justify-content: space-between;
     align-items: center;
 }
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.logo {
+    width: 60px;
+    height: auto;
+    margin-right: 10px;
+}
+
+.logo-link:hover {
+    opacity: 0.8;
+}
 nav h1 {
     font-size: 1.5rem;
+    font-weight: 700;
 }
 nav ul {
     list-style: none;
