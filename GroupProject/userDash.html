@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HomeSecure Inventory | Customer Dashboard</title>
   <style>
-    /* === GLOBAL === */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -20,7 +19,6 @@
       color: #333;
     }
 
-    /* === SIDEBAR === */
     .sidebar {
       width: 250px;
       background-color: #0f172a;
@@ -60,7 +58,6 @@
       color: #38bdf8;
     }
 
-    /* === MAIN CONTENT === */
     .main-content {
       flex-grow: 1;
       padding: 2rem 3rem;
@@ -84,7 +81,6 @@
       color: #334155;
     }
 
-    /* === DASHBOARD CARDS === */
     .cards {
       display: flex;
       flex-wrap: wrap;
@@ -99,6 +95,12 @@
       padding: 1.5rem;
       flex: 1;
       min-width: 240px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
     }
 
     .card h3 {
@@ -112,14 +114,39 @@
       font-size: 0.95rem;
     }
 
-    /* === SECTION TITLES === */
     h2.section-title {
       margin-bottom: 1rem;
       color: #0f172a;
       font-size: 1.3rem;
     }
 
-    /* === TABLE STYLE === */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .controls input,
+    .controls select,
+    .controls button {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .controls button {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .controls button:hover {
+      background-color: #0369a1;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
@@ -145,35 +172,17 @@
     tr:hover {
       background-color: #f8fafc;
     }
-    
-  
+
     .message-container {
-        background-color: white;
-        padding: 2rem;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        min-height: 300px;
-        margin-bottom: 2rem;
+      background-color: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      min-height: 200px;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #64748b;
     }
-
-    .message {
-        padding: 0.75rem;
-        margin-bottom: 1rem;
-        border-radius: 8px;
-    }
-
-    .customer-message {
-        background-color: #e2f2ff; /* Light blue */
-        text-align: right;
-        margin-left: 20%;
-    }
-
-    .agent-message {
-        background-color: #f0f0f0; 
-        text-align: left;
-        margin-right: 20%;
-    }
-
 
     footer {
       text-align: center;
@@ -189,10 +198,10 @@
     <h2>HomeSecure</h2>
     <ul class="nav-links">
       <li><a href="#" class="active">Dashboard</a></li>
-      <li><a href="messages.html" target="_blank">View Agent Messages</a></li>
+      <li><a href="#" id="viewMessagesBtn">View Agent Messages</a></li>
       <li><a href="#">View Claims</a></li>
-      <li><a href="#">Claim Your Item</a></li>
-      <li><a href="track-claim.html" target="_blank">Track Your Claim</a></li>
+      <li><a href="#" id="addClaimBtn">Add New Claim</a></li>
+      <li><a href="#" id="uploadClaimBtn">Upload Claim Documents</a></li>
       <li><a href="#">Policy Details</a></li>
       <li><a href="#">Profile</a></li>
       <li><a href="#">Logout</a></li>
@@ -204,29 +213,40 @@
       <h1>Welcome back, Bisma!</h1>
       <div class="user-info">Customer Dashboard</div>
     </div>
-    
+
     <div class="cards">
       <div class="card">
         <h3>Pending Claims</h3>
-        <p><strong>2</strong> awaiting approval</p>
+        <p><strong>0</strong> awaiting approval</p>
       </div>
       <div class="card">
         <h3>Approved Claims</h3>
-        <p><strong>5</strong> completed successfully</p>
+        <p><strong>0</strong> completed successfully</p>
       </div>
       <div class="card">
         <h3>Uploaded Items</h3>
-        <p><strong>18</strong> insured items</p>
+        <p><strong>0</strong> insured items</p>
       </div>
       <div class="card">
         <h3>Active Policies</h3>
-        <p><strong>3</strong> active insurance policies</p>
+        <p><strong>0</strong> active insurance policies</p>
       </div>
     </div>
 
-
     <h2 class="section-title">Claim Status</h2>
-    <table>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Search claims..." />
+      <select id="filterStatus">
+        <option value="">Filter by Status</option>
+        <option value="Approved">Approved</option>
+        <option value="Under Review">Under Review</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <button id="applyFilterBtn">Apply Filter</button>
+    </div>
+
+    <table id="claimsTable">
       <thead>
         <tr>
           <th>Claim ID</th>
@@ -236,50 +256,67 @@
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td>#00125</td>
-          <td>Kitchen Flood Damage</td>
-          <td>Under Review</td>
-          <td>2025-09-20</td>
-        </tr>
-        <tr>
-          <td>#00124</td>
-          <td>TV Fire Damage</td>
-          <td>Approved </td>
-          <td>2025-08-15</td>
-        </tr>
-        <tr>
-          <td>#00122</td>
-          <td>Broken Window</td>
-          <td>Rejected </td>
-          <td>2025-07-30</td>
-        </tr>
+        
       </tbody>
     </table>
-    
-    
-    <h2 class="section-title" id="agent-messages-view">Agent Messages</h2>
-    <div class="message-container">
-        <div class="message agent-message">
-            <p><strong>Agent Sarah:</strong> Thank you for submitting Claim #00125. We have received your documents and will start the review process shortly.</p>
-            <small>2025-09-21 10:30 AM</small>
-        </div>
-        <div class="message customer-message">
-            <p><strong>Bisma:</strong> Thanks, Sarah. Is there anything else you need from me regarding the kitchen flood photos?</p>
-            <small>2025-09-21 11:15 AM</small>
-        </div>
-        <div class="message agent-message">
-            <p><strong>Agent Sarah:</strong> Not at this time. We'll reach out if any further information is required. You can track the status above!</p>
-            <small>2025-09-21 02:45 PM</small>
-        </div>
-        
-        <p style="text-align: center; margin-top: 2rem;"><a href="#" style="color: #0077b6; text-decoration: none; font-weight: 600;">Start New Message</a></p>
+
+    <h2 class="section-title">Agent Messages</h2>
+    <div class="message-container" id="messageContainer">
+      <p>No messages yet.</p>
     </div>
+
+    <div style="text-align: center;">
+      <button id="newMessageBtn" style="background-color:#0077b6;color:white;padding:0.8rem 1.5rem;border:none;border-radius:8px;cursor:pointer;">Start New Message</button>
+    </div>
+
     <footer>
       © 2025 HomeSecure Inventory — All Rights Reserved
     </footer>
   </main>
 
+  <script>
+   
+    const filterBtn = document.getElementById("applyFilterBtn");
+    const filterSelect = document.getElementById("filterStatus");
+    const searchInput = document.getElementById("searchInput");
+    const tableRows = document.querySelectorAll("#claimsTable tbody tr");
+
+    function applyFilters() {
+      const searchText = searchInput.value.toLowerCase();
+      const statusFilter = filterSelect.value;
+
+      tableRows.forEach(row => {
+        const itemText = row.cells[1]?.innerText.toLowerCase() || "";
+        const statusText = row.cells[2]?.innerText || "";
+
+        const matchesSearch = itemText.includes(searchText);
+        const matchesFilter = !statusFilter || statusText.includes(statusFilter);
+
+        row.style.display = matchesSearch && matchesFilter ? "" : "none";
+      });
+    }
+
+    filterBtn.addEventListener("click", applyFilters);
+    searchInput.addEventListener("input", applyFilters);
+
+    document.getElementById("newMessageBtn").addEventListener("click", () => {
+      alert("Starting new message thread...");
+    });
+
+    document.getElementById("viewMessagesBtn").addEventListener("click", () => {
+      alert("Viewing agent messages...");
+    });
+
+    document.getElementById("addClaimBtn").addEventListener("click", () => {
+      alert("Redirecting to Add New Claim form...");
+    });
+
+    document.getElementById("uploadClaimBtn").addEventListener("click", () => {
+      alert("Redirecting to Upload Claim Documents page...");
+    });
+
+
+    
+  </script>
 </body>
 </html>
-```
