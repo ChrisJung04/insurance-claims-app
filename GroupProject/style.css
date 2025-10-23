@@ -1,6 +1,6 @@
-/* styles.css */
-
-/* Reset & Basic Styles */
+/* ====================================================
+   GLOBAL RESET & BASE (Shared by All Pages)
+   ==================================================== */
 * {
     margin: 0;
     padding: 0;
@@ -17,6 +17,10 @@ a {
     color: inherit;
 }
 
+/* ====================================================
+   INDEX PAGE STYLES (Home Page)
+   ==================================================== */
+
 /* Navbar */
 nav {
     background-color: #0077b6;
@@ -26,12 +30,10 @@ nav {
     justify-content: space-between;
     align-items: center;
 }
-
 .logo-container {
     display: flex;
     align-items: center;
 }
-
 .logo-link {
     display: flex;
     align-items: center;
@@ -39,13 +41,11 @@ nav {
     color: inherit;
     cursor: pointer;
 }
-
 .logo {
     width: 60px;
     height: auto;
     margin-right: 10px;
 }
-
 .logo-link:hover {
     opacity: 0.8;
 }
@@ -140,12 +140,10 @@ nav ul li a:hover {
     background-color: #f1f5f9;
     text-align: center;
 }
-
 #fun-stats h2 {
     color: #0077b6;
     margin-bottom: 3rem;
 }
-
 .stat-circle {
     background-color: #ffffff;
     width: 200px;
@@ -159,17 +157,13 @@ nav ul li a:hover {
     transition: transform 0.3s ease;
     cursor: pointer;
 }
-
 .stat-circle:hover {
     transform: scale(1.05);
 }
-
 .stat-circle h3 {
     font-size: 2rem;
     color: #0077b6;
-    margin: 0;
 }
-
 .stat-circle p {
     font-weight: bold;
     margin-top: 0.5rem;
@@ -181,19 +175,16 @@ nav ul li a:hover {
     background-color: #ffffff;
     text-align: center;
 }
-
 #why-choose h2 {
     color: #0077b6;
     margin-bottom: 2rem;
 }
-
 #why-choose p {
     max-width: 700px;
     margin: 0 auto 2rem;
     color: #555;
     font-size: 1.1rem;
 }
-
 .why-choose-features {
     display: flex;
     flex-wrap: wrap;
@@ -201,7 +192,6 @@ nav ul li a:hover {
     gap: 2rem;
     margin-bottom: 2rem;
 }
-
 .why-choose-card {
     background: #f1f5f9;
     padding: 2rem;
@@ -209,12 +199,10 @@ nav ul li a:hover {
     width: 300px;
     text-align: left;
 }
-
 .why-choose-card h3 {
     color: #0077b6;
     margin-bottom: 0.5rem;
 }
-
 .why-choose-footer-note {
     max-width: 700px;
     margin: 0 auto;
@@ -222,7 +210,7 @@ nav ul li a:hover {
     color: #777;
 }
 
-/* FAQs Section */
+/* FAQs */
 .faqs {
     max-width: 800px;
     margin: 2rem auto;
@@ -247,7 +235,7 @@ nav ul li a:hover {
     margin-top: 0.5rem;
 }
 
-/* Auth Form Sections */
+/* Auth Forms */
 .form-section {
     max-width: 500px;
     margin: 4rem auto;
@@ -257,59 +245,30 @@ nav ul li a:hover {
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
     text-align: center;
 }
-
 .form-section h2 {
     color: #0077b6;
     margin-bottom: 2rem;
 }
-
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
 }
-
-.auth-form label {
-    text-align: left;
-    font-weight: bold;
-    color: #333;
-}
-
 .auth-form input {
     padding: 0.75rem;
     border-radius: 5px;
     border: 1px solid #ccc;
     font-size: 1rem;
 }
-
-.auth-form input:focus {
-    border-color: #0077b6;
-    outline: none;
-}
-
 .auth-form .btn {
     background-color: #00b4d8;
     color: white;
     border: none;
     padding: 0.75rem;
     border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s ease;
 }
-
 .auth-form .btn:hover {
     background-color: #90e0ef;
-}
-
-.form-footer {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: #555;
-}
-
-.form-footer a {
-    color: #0077b6;
-    font-weight: bold;
 }
 
 /* Footer */
@@ -320,6 +279,358 @@ footer {
     color: white;
 }
 
+/* ====================================================
+   DASHBOARD PAGE STYLES (Scoped to .dashboard-page)
+   ==================================================== */
+
+.dashboard-page {
+    display: flex;
+    height: 100vh;
+    background-color: #f8fafc;
+    color: #333;
+}
+
+/* Sidebar */
+.dashboard-page .sidebar {
+    width: 250px;
+    background-color: #0f172a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 2rem 1rem;
+}
+.dashboard-page .sidebar h2 {
+    color: #38bdf8;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.dashboard-page .nav-links {
+    list-style: none;
+}
+.dashboard-page .nav-links li {
+    margin-bottom: 1.5rem;
+}
+.dashboard-page .nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.7rem 1rem;
+    display: block;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.dashboard-page .nav-links a:hover,
+.dashboard-page .nav-links a.active {
+    background-color: #1e293b;
+    color: #38bdf8;
+}
+
+/* Main content */
+.dashboard-page .main-content {
+    flex-grow: 1;
+    padding: 2rem 3rem;
+    overflow-y: auto;
+}
+.dashboard-page .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.dashboard-page .topbar h1 {
+    font-size: 1.6rem;
+    color: #0f172a;
+}
+.dashboard-page .user-info {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Cards */
+.dashboard-page .cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.dashboard-page .card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    flex: 1;
+    min-width: 240px;
+    transition: all 0.3s ease;
+}
+.dashboard-page .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+.dashboard-page .card h3 {
+    color: #0077b6;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Claims Table */
+.dashboard-page .controls {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.dashboard-page table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+.dashboard-page th, .dashboard-page td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+.dashboard-page th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+}
+.dashboard-page tr:hover {
+    background-color: #f8fafc;
+}
+
+/*Claim Status*/
+
+.controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .controls input,
+    .controls select,
+    .controls button {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .controls button {
+      background-color: #0077b6;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .controls button:hover {
+      background-color: #0369a1;
+    }
+
+
+/* Messages */
+.dashboard-page .message-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    min-height: 200px;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #64748b;
+}
+
+/* Dashboard Footer */
+.dashboard-page footer {
+    text-align: center;
+    padding: 1rem;
+    color: #64748b;
+    font-size: 0.9rem;
+    background: none;
+}
+
+/* ====================================================
+   AGENT DASHBOARD STYLES (Scoped to .agent-dashboard)
+   ==================================================== */
+
+.agent-dashboard {
+  display: flex;
+  height: 100vh;
+  background-color: #f8fafc;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Sidebar */
+.agent-dashboard .sidebar {
+  width: 250px;
+  background-color: #0f172a;
+  color: white;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+}
+.agent-dashboard .sidebar h2 {
+  color: #38bdf8;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+.agent-dashboard .nav-links {
+  list-style: none;
+}
+.agent-dashboard .nav-links li {
+  margin-bottom: 1.5rem;
+}
+.agent-dashboard .nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.7rem 1rem;
+  display: block;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.agent-dashboard .nav-links a:hover,
+.agent-dashboard .nav-links a.active {
+  background-color: #1e293b;
+  color: #38bdf8;
+}
+
+/* Main Content */
+.agent-dashboard .main-content {
+  flex-grow: 1;
+  padding: 2rem 3rem;
+  overflow-y: auto;
+}
+.agent-dashboard .topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+.agent-dashboard .topbar h1 {
+  font-size: 1.6rem;
+  color: #0f172a;
+}
+.agent-dashboard .user-info {
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Cards */
+.agent-dashboard .cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+.agent-dashboard .card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  flex: 1;
+  min-width: 240px;
+  transition: all 0.3s ease;
+}
+.agent-dashboard .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+.agent-dashboard .card h3 {
+  color: #0077b6;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.agent-dashboard .card p {
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+/* Table */
+.agent-dashboard h2.section-title {
+  margin-bottom: 1rem;
+  color: #0f172a;
+  font-size: 1.3rem;
+}
+.agent-dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+.agent-dashboard th,
+.agent-dashboard td {
+  text-align: left;
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.agent-dashboard th {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-weight: 600;
+}
+.agent-dashboard tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Buttons */
+.agent-dashboard button {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-size: 0.9rem;
+  margin-right: 0.3rem;
+}
+.agent-dashboard .approve-btn {
+  background-color: #22c55e;
+  color: white;
+}
+.agent-dashboard .approve-btn:hover {
+  background-color: #16a34a;
+}
+.agent-dashboard .reject-btn {
+  background-color: #ef4444;
+  color: white;
+}
+.agent-dashboard .reject-btn:hover {
+  background-color: #b91c1c;
+}
+.agent-dashboard .review-btn {
+  background-color: #3b82f6;
+  color: white;
+}
+.agent-dashboard .review-btn:hover {
+  background-color: #1d4ed8;
+}
+.agent-dashboard .status-btn {
+  background-color: #fbbf24;
+  color: white;
+}
+.agent-dashboard .status-btn:hover {
+  background-color: #b45309;
+}
+
+/* Footer */
+.agent-dashboard footer {
+  text-align: center;
+  padding: 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  background: none;
+}
+
+
+
 /* Responsive */
 @media(max-width: 768px){
     .features {
@@ -327,3 +638,5 @@ footer {
         align-items: center;
     }
 }
+
+
