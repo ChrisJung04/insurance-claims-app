@@ -271,6 +271,24 @@ nav ul li a:hover {
     background-color: #90e0ef;
 }
 
+/* Auth Form Footer Link Styling */
+.form-footer {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+.form-footer a {
+    color: #0077b6; /* HomeSecure blue */
+    font-weight: 600;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.form-footer a:hover {
+    color: #00b4d8; /* lighter hover blue */
+    text-decoration: underline;
+}
+
 /* Footer */
 footer {
     text-align: center;
