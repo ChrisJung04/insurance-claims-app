@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply for Role - HomeSecure Inventory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="logo-container">
+      <a href="index.html" class="logo-link">
+        <img src="img/logo.png" alt="Logo" class="logo">
+        <h1>HomeSecure Inventory</h1>
+      </a>
+    </div>
+    <ul id="nav-links"></ul>
+  </nav>
+
+  <section class="form-section">
+    <h2>Apply for an Elevated Role</h2>
+    <form id="roleApplicationForm">
+      <label for="role">Select Role</label>
+      <select id="role" required>
+        <option value="">--Select--</option>
+        <option value="agent">Agent</option>
+        <option value="supervisor">Supervisor</option>
+      </select>
+
+      <label for="reason">Why are you applying?</label>
+      <textarea id="reason" rows="4" placeholder="Explain briefly..." required></textarea>
+
+      <button type="submit" class="btn">Submit Application</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 HomeSecure Inventory</p>
+  </footer>
+
+  <!-- Load nav.js first so navbar populates -->
+  <script type="module" src="nav.js"></script>
+  <script type="module" src="apply-role.js"></script>
+</body>
+</html>
