@@ -18,9 +18,7 @@ const db = getFirestore(app);
 const form = document.getElementById("roleApplicationForm");
 
 onAuthStateChanged(auth, (user) => {
-  if (!user) {
-    window.location.href = "login.html";
-  }
+  if (!user) window.location.href = "login.html";
 });
 
 form.addEventListener("submit", async (e) => {
@@ -28,37 +26,32 @@ form.addEventListener("submit", async (e) => {
   const user = auth.currentUser;
   if (!user) return;
 
-  const selectedRole = document.getElementById("role").value;
-  const reason = document.getElementById("reason").value.trim();
+  const requestedRole = document.getElementById("role").value;       // "agent" | "supervisor"
+  const justification = document.getElementById("reason").value.trim();
 
-  if (!selectedRole || !reason) {
+  if (!["agent","supervisor"].includes(requestedRole)) {
+    alert("Please choose Agent or Supervisor.");
+    return;
+  }
+  if (!justification) {
     alert("Please complete all fields.");
     return;
   }
 
   try {
-    let collectionName;
-    if (selectedRole === "agent") {
-      collectionName = "agent-request";
-    } else if (selectedRole === "supervisor") {
-      collectionName = "superuser-requests";
-    } else {
-      alert("Invalid role selected.");
-      return;
-    }
-
-    await addDoc(collection(db, collectionName), {
-      user_id: user.uid,              // use Firebase UID instead of number
-      is_approved: false,
-      request_date: serverTimestamp(),
-      reason: reason
+    await addDoc(collection(db, "roleRequests"), {
+      requesterUid: user.uid,
+      requestedRole,
+      justification,
+      status: "pending",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
     });
 
-    alert(`Your ${selectedRole} application has been submitted for review.`);
+    alert(`Your ${requestedRole} application has been submitted for review.`);
     form.reset();
-
   } catch (err) {
-  console.error("🔥 Firestore Error:", err.code, err.message);
-  alert("Error submitting application: " + err.message);
-}
+    console.error("Firestore Error:", err.code, err.message);
+    alert("Error submitting application: " + err.message);
+  }
 });
