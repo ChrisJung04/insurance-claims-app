@@ -434,37 +434,61 @@ footer {
 }
 
 /* ====================================================
-   DASHBOARD PAGE STYLES (Scoped to .dashboard-page)
+   DASHBOARD BASE STYLES (User, Agent, Supervisor)
    ==================================================== */
 
-.dashboard-page {
+body.dashboard-page,
+body.agent-dashboard,
+body.supervisor-dashboard {
     display: flex;
-    height: 100vh;
-    background-color: #f8fafc;
-    color: #333;
+    flex-direction: row; /* force row layout */
+    min-height: 100vh;
+}
+
+/* Wrapper layout: sidebar left, main content right */
+.dashboard-page,
+.agent-dashboard,
+.supervisor-dashboard {
+    display: flex;
+    min-height: 100vh;
 }
 
 /* Sidebar */
-.dashboard-page .sidebar {
+.dashboard-page .sidebar,
+.agent-dashboard .sidebar,
+.supervisor-dashboard .sidebar {
     width: 250px;
     background-color: #0f172a;
     color: white;
     display: flex;
     flex-direction: column;
     padding: 2rem 1rem;
+    flex-shrink: 0; /* prevent shrinking */
 }
-.dashboard-page .sidebar h2 {
+
+.dashboard-page .sidebar h2,
+.agent-dashboard .sidebar h2,
+.supervisor-dashboard .sidebar h2 {
     color: #38bdf8;
     margin-bottom: 2rem;
     text-align: center;
 }
-.dashboard-page .nav-links {
+
+.dashboard-page .nav-links,
+.agent-dashboard .nav-links,
+.supervisor-dashboard .nav-links {
     list-style: none;
 }
-.dashboard-page .nav-links li {
+
+.dashboard-page .nav-links li,
+.agent-dashboard .nav-links li,
+.supervisor-dashboard .nav-links li {
     margin-bottom: 1.5rem;
 }
-.dashboard-page .nav-links a {
+
+.dashboard-page .nav-links a,
+.agent-dashboard .nav-links a,
+.supervisor-dashboard .nav-links a {
     color: #e2e8f0;
     text-decoration: none;
     font-weight: 500;
@@ -473,41 +497,64 @@ footer {
     border-radius: 8px;
     transition: all 0.3s ease;
 }
+
 .dashboard-page .nav-links a:hover,
-.dashboard-page .nav-links a.active {
+.dashboard-page .nav-links a.active,
+.agent-dashboard .nav-links a:hover,
+.agent-dashboard .nav-links a.active,
+.supervisor-dashboard .nav-links a:hover,
+.supervisor-dashboard .nav-links a.active {
     background-color: #1e293b;
     color: #38bdf8;
 }
 
 /* Main content */
-.dashboard-page .main-content {
+.dashboard-page .main-content,
+.agent-dashboard .main-content,
+.supervisor-dashboard .main-content {
     flex-grow: 1;
     padding: 2rem 3rem;
     overflow-y: auto;
+    background-color: #f8fafc;
 }
-.dashboard-page .topbar {
+
+/* Topbar */
+.dashboard-page .topbar,
+.agent-dashboard .topbar,
+.supervisor-dashboard .topbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 2rem;
 }
-.dashboard-page .topbar h1 {
+
+.dashboard-page .topbar h1,
+.agent-dashboard .topbar h1,
+.supervisor-dashboard .topbar h1 {
     font-size: 1.6rem;
     color: #0f172a;
 }
-.dashboard-page .user-info {
+
+.dashboard-page .user-info,
+.agent-dashboard .user-info,
+.supervisor-dashboard .user-info {
     font-weight: 600;
     color: #334155;
 }
 
 /* Cards */
-.dashboard-page .cards {
+.dashboard-page .cards,
+.agent-dashboard .cards,
+.supervisor-dashboard .cards {
     display: flex;
     flex-wrap: wrap;
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
-.dashboard-page .card {
+
+.dashboard-page .card,
+.agent-dashboard .card,
+.supervisor-dashboard .card {
     background-color: white;
     border-radius: 12px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -516,23 +563,83 @@ footer {
     min-width: 240px;
     transition: all 0.3s ease;
 }
-.dashboard-page .card:hover {
+
+.dashboard-page .card:hover,
+.agent-dashboard .card:hover,
+.supervisor-dashboard .card:hover {
     transform: translateY(-4px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
 }
-.dashboard-page .card h3 {
+
+.dashboard-page .card h3,
+.agent-dashboard .card h3,
+.supervisor-dashboard .card h3 {
     color: #0077b6;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
 }
 
-/* Claims Table */
-.dashboard-page .controls {
+.dashboard-page .card p,
+.agent-dashboard .card p,
+.supervisor-dashboard .card p {
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+/* Controls (search/filter) */
+.dashboard-page .controls,
+.agent-dashboard .controls,
+.supervisor-dashboard .controls {
     display: flex;
     gap: 1rem;
     margin-bottom: 1rem;
 }
-.dashboard-page table {
+
+.dashboard-page .controls input,
+.dashboard-page .controls select,
+.dashboard-page .controls button,
+.agent-dashboard .controls input,
+.agent-dashboard .controls select,
+.agent-dashboard .controls button,
+.supervisor-dashboard .controls input,
+.supervisor-dashboard .controls select,
+.supervisor-dashboard .controls button {
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 0.9rem;
+    flex: 0;
+    width: auto;
+}
+
+.dashboard-page .controls button,
+.agent-dashboard .controls button,
+.supervisor-dashboard .controls button {
+    background-color: #0077b6;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* User dashboard: Apply Filter button fix */
+.dashboard-page .controls button#applyFilterBtn {
+    white-space: nowrap;      /* prevent text from stacking */
+    min-width: 130px;         /* ensure the button is wide enough */
+    padding: 0.6rem 1.2rem;   /* add horizontal padding for comfort */
+}
+
+.dashboard-page .controls button:hover,
+.agent-dashboard .controls button:hover,
+.supervisor-dashboard .controls button:hover {
+    background-color: #0369a1;
+    transform: translateY(-1px);
+}
+
+/* Tables */
+.dashboard-page table,
+.agent-dashboard table,
+.supervisor-dashboard table {
     width: 100%;
     border-collapse: collapse;
     background-color: white;
@@ -541,249 +648,155 @@ footer {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     margin-bottom: 2rem;
 }
-.dashboard-page th, .dashboard-page td {
+
+.dashboard-page th,
+.dashboard-page td,
+.agent-dashboard th,
+.agent-dashboard td,
+.supervisor-dashboard th,
+.supervisor-dashboard td {
     text-align: left;
     padding: 1rem;
     border-bottom: 1px solid #e2e8f0;
 }
-.dashboard-page th {
+
+.dashboard-page th,
+.agent-dashboard th,
+.supervisor-dashboard th {
     background-color: #f1f5f9;
     color: #0f172a;
     font-weight: 600;
 }
-.dashboard-page tr:hover {
+
+.dashboard-page tr:hover,
+.agent-dashboard tr:hover,
+.supervisor-dashboard tr:hover {
     background-color: #f8fafc;
 }
 
-/*Claim Status*/
+/* Table action buttons */
+.dashboard-page .status-btn,
+.dashboard-page .approve-btn,
+.dashboard-page .reject-btn,
+.dashboard-page .review-btn,
+.agent-dashboard .status-btn,
+.agent-dashboard .approve-btn,
+.agent-dashboard .reject-btn,
+.agent-dashboard .review-btn,
+.supervisor-dashboard .status-btn,
+.supervisor-dashboard .approve-btn,
+.supervisor-dashboard .reject-btn,
+.supervisor-dashboard .review-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-right: 0.3rem;
+}
 
-.controls {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
+.dashboard-page .status-btn,
+.agent-dashboard .status-btn,
+.supervisor-dashboard .status-btn {
+    background-color: #fbbf24;
+    color: white;
+}
+.dashboard-page .status-btn:hover,
+.agent-dashboard .status-btn:hover,
+.supervisor-dashboard .status-btn:hover {
+    background-color: #b45309;
+}
 
-    .controls input,
-    .controls select,
-    .controls button {
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
-    }
+.dashboard-page .approve-btn,
+.agent-dashboard .approve-btn,
+.supervisor-dashboard .approve-btn {
+    background-color: #22c55e;
+    color: white;
+}
+.dashboard-page .approve-btn:hover,
+.agent-dashboard .approve-btn:hover,
+.supervisor-dashboard .approve-btn:hover {
+    background-color: #16a34a;
+}
 
-    .controls button {
-      background-color: #0077b6;
-      color: white;
-      border: none;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
+.dashboard-page .reject-btn,
+.agent-dashboard .reject-btn,
+.supervisor-dashboard .reject-btn {
+    background-color: #ef4444;
+    color: white;
+}
+.dashboard-page .reject-btn:hover,
+.agent-dashboard .reject-btn:hover,
+.supervisor-dashboard .reject-btn:hover {
+    background-color: #b91c1c;
+}
 
-    .controls button:hover {
-      background-color: #0369a1;
-    }
+.dashboard-page .review-btn,
+.agent-dashboard .review-btn,
+.supervisor-dashboard .review-btn {
+    background-color: #3b82f6;
+    color: white;
+}
+.dashboard-page .review-btn:hover,
+.agent-dashboard .review-btn:hover,
+.supervisor-dashboard .review-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Supervisor dashboard: comment & assign buttons with same style as other table buttons */
+.supervisor-dashboard .comment-btn,
+.supervisor-dashboard .assign-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-right: 0.3rem;
+    color: white;
+}
+
+/* Colors */
+.supervisor-dashboard .comment-btn {
+    background-color: #3b82f6; /* blue */
+}
+.supervisor-dashboard .comment-btn:hover {
+    background-color: #1d4ed8;
+}
+
+.supervisor-dashboard .assign-btn {
+    background-color: #f97316; /* orange */
+}
+.supervisor-dashboard .assign-btn:hover {
+    background-color: #ea580c;
+}
 
 
-/* Messages */
-.dashboard-page .message-container {
+/* Messages container */
+.dashboard-page .message-container,
+.agent-dashboard .message-container,
+.supervisor-dashboard .message-container {
     background-color: white;
     padding: 2rem;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     min-height: 200px;
     margin-bottom: 2rem;
     text-align: center;
     color: #64748b;
 }
 
-/* Dashboard Footer */
-.dashboard-page footer {
+/* Footer */
+.dashboard-page footer,
+.agent-dashboard footer,
+.supervisor-dashboard footer {
     text-align: center;
     padding: 1rem;
     color: #64748b;
     font-size: 0.9rem;
     background: none;
 }
-
-/* ====================================================
-   AGENT DASHBOARD STYLES (Scoped to .agent-dashboard)
-   ==================================================== */
-
-.agent-dashboard {
-  display: flex;
-  height: 100vh;
-  background-color: #f8fafc;
-  color: #333;
-  font-family: "Poppins", sans-serif;
-}
-
-/* Sidebar */
-.agent-dashboard .sidebar {
-  width: 250px;
-  background-color: #0f172a;
-  color: white;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 2rem 1rem;
-}
-.agent-dashboard .sidebar h2 {
-  color: #38bdf8;
-  margin-bottom: 2rem;
-  text-align: center;
-}
-.agent-dashboard .nav-links {
-  list-style: none;
-}
-.agent-dashboard .nav-links li {
-  margin-bottom: 1.5rem;
-}
-.agent-dashboard .nav-links a {
-  color: #e2e8f0;
-  text-decoration: none;
-  font-weight: 500;
-  padding: 0.7rem 1rem;
-  display: block;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-}
-.agent-dashboard .nav-links a:hover,
-.agent-dashboard .nav-links a.active {
-  background-color: #1e293b;
-  color: #38bdf8;
-}
-
-/* Main Content */
-.agent-dashboard .main-content {
-  flex-grow: 1;
-  padding: 2rem 3rem;
-  overflow-y: auto;
-}
-.agent-dashboard .topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 2rem;
-}
-.agent-dashboard .topbar h1 {
-  font-size: 1.6rem;
-  color: #0f172a;
-}
-.agent-dashboard .user-info {
-  font-weight: 600;
-  color: #334155;
-}
-
-/* Cards */
-.agent-dashboard .cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-.agent-dashboard .card {
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  padding: 1.5rem;
-  flex: 1;
-  min-width: 240px;
-  transition: all 0.3s ease;
-}
-.agent-dashboard .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
-}
-.agent-dashboard .card h3 {
-  color: #0077b6;
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
-}
-.agent-dashboard .card p {
-  color: #475569;
-  font-size: 0.95rem;
-}
-
-/* Table */
-.agent-dashboard h2.section-title {
-  margin-bottom: 1rem;
-  color: #0f172a;
-  font-size: 1.3rem;
-}
-.agent-dashboard table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  margin-bottom: 2rem;
-}
-.agent-dashboard th,
-.agent-dashboard td {
-  text-align: left;
-  padding: 1rem;
-  border-bottom: 1px solid #e2e8f0;
-}
-.agent-dashboard th {
-  background-color: #f1f5f9;
-  color: #0f172a;
-  font-weight: 600;
-}
-.agent-dashboard tr:hover {
-  background-color: #f8fafc;
-}
-
-/* Buttons */
-.agent-dashboard button {
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-  font-size: 0.9rem;
-  margin-right: 0.3rem;
-}
-.agent-dashboard .approve-btn {
-  background-color: #22c55e;
-  color: white;
-}
-.agent-dashboard .approve-btn:hover {
-  background-color: #16a34a;
-}
-.agent-dashboard .reject-btn {
-  background-color: #ef4444;
-  color: white;
-}
-.agent-dashboard .reject-btn:hover {
-  background-color: #b91c1c;
-}
-.agent-dashboard .review-btn {
-  background-color: #3b82f6;
-  color: white;
-}
-.agent-dashboard .review-btn:hover {
-  background-color: #1d4ed8;
-}
-.agent-dashboard .status-btn {
-  background-color: #fbbf24;
-  color: white;
-}
-.agent-dashboard .status-btn:hover {
-  background-color: #b45309;
-}
-
-/* Footer */
-.agent-dashboard footer {
-  text-align: center;
-  padding: 1rem;
-  color: #64748b;
-  font-size: 0.9rem;
-  background: none;
-}
-
-
 
 /* Responsive */
 @media(max-width: 768px){
@@ -792,5 +805,3 @@ footer {
         align-items: center;
     }
 }
-
-
