@@ -60,6 +60,16 @@ document.addEventListener("DOMContentLoaded", async () => {
           navLinks.prepend(dashboardLi);
         }
 
+        // If the user is a regular user, show an "Apply for Role" link
+        if (role === "user" || role === "users") {
+        const applyLi = document.createElement('li');
+        const applyA = document.createElement('a');
+        applyA.textContent = "Apply for Role";
+        applyA.href = "apply-role.html";
+        applyLi.appendChild(applyA);
+        navLinks.appendChild(applyLi);
+      }
+
         // Add Logout link
         const logoutLi = document.createElement('li');
         const logoutA = document.createElement('a');
