@@ -212,7 +212,7 @@ document.getElementById('profileForm').addEventListener('submit', function(e) {
   roleSelect.value = role;
   roleSelect.disabled = true;
   
-  // Display user role in the top bar (optional)
+
   document.querySelector('.topbar h1').innerText = `Profile (${role.charAt(0).toUpperCase() + role.slice(1)})`;
   
   function resetForm() {
