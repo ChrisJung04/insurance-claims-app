@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Dashboard - Submitted Claims</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+body { display: flex; min-height: 100vh; background-color: #f8fafc; color: #333; }
+
+/* Sidebar */
+.sidebar { width: 250px; background-color: #0f172a; color: white; flex-shrink: 0; display: flex; flex-direction: column; padding: 2rem 1rem; }
+.sidebar h2 { color: #38bdf8; margin-bottom: 2rem; text-align: center; font-weight: 600; }
+.nav-links { list-style: none; }
+.nav-links li { margin-bottom: 1.5rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 500; padding: 0.7rem 1rem; display: block; border-radius: 8px; transition: all 0.3s ease; }
+.nav-links a:hover, .nav-links a.active { background-color: #1e293b; color: #38bdf8; }
+
+/* Main Content */
+.main-content { flex-grow: 1; padding: 2rem 3rem; overflow-y: auto; }
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.topbar h1 { font-size: 1.6rem; color: #0f172a; font-weight: 600; }
+.user-info { font-size: 0.95rem; color: #475569; background: #f1f5f9; padding: 0.6rem 1rem; border-radius: 8px; }
+
+/* Table */
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 2rem; }
+th, td { text-align: left; padding: 1rem; border-bottom: 1px solid #e2e8f0; }
+th { background-color: #f1f5f9; color: #0f172a; font-weight: 600; font-size: 0.95rem; }
+td { font-size: 0.9rem; color: #475569; }
+
+/* Tracker */
+.status-tracker { display: flex; align-items: center; gap: 0.8rem; }
+.tracker-step {
+  width: 100px; height: 8px; border-radius: 4px;
+  background-color: #e2e8f0; position: relative;
+}
+.tracker-step.active { background-color: #3b82f6; }
+.tracker-step.done { background-color: #22c55e; }
+.tracker-step.rejected { background-color: #ef4444; }
+.tracker-label { font-size: 0.8rem; color: #475569; margin-top: 0.3rem; text-align: center; }
+.tracker-label.done { color: #22c55e; }
+.tracker-label.active { color: #3b82f6; }
+.tracker-label.rejected { color: #ef4444; }
+
+/* Buttons */
+.details-btn { background-color: #3b82f6; color: white; padding: 0.4rem 0.9rem; border: none; border-radius: 8px; cursor: pointer; transition: 0.3s; font-size: 0.85rem; }
+.details-btn:hover { background-color: #1d4ed8; }
+
+tbody tr:hover { background-color: #f1f5f9; }
+
+footer { text-align: center; padding: 1rem; color: #64748b; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2>Customer Dashboard</h2>
+  <ul class="nav-links">
+    <li><a href="#">File a Claim</a></li>
+    <li><a href="#" class="active">Submitted Claims</a></li>
+    <li><a href="#">My Profile</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+  <div class="topbar">
+    <h1>Submitted Claims</h1>
+    <div class="user-info">
+      Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>Claim ID</th>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Amount ($)</th>
+        <th>Date Submitted</th>
+        <th>Status Tracker</th>
+        <th>Reason</th>
+      </tr>
+    </thead>
+    <tbody id="claimsTable">
+      <tr>
+        <td>#CLM1001</td>
+        <td>MacBook Pro</td>
+        <td>Electronics</td>
+        <td>1200</td>
+        <td>2025-11-03</td>
+        <td>
+          <div class="status-tracker">
+            <div class="tracker-step done" title="Claim Received"></div>
+            <div class="tracker-step active" title="Viewing"></div>
+            <div class="tracker-step" title="Accepted/Rejected"></div>
+          </div>
+          <div class="tracker-label active">Viewing</div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>#CLM1002</td>
+        <td>Refrigerator</td>
+        <td>Appliances</td>
+        <td>800</td>
+        <td>2025-10-29</td>
+        <td>
+          <div class="status-tracker">
+            <div class="tracker-step done" title="Claim Received"></div>
+            <div class="tracker-step done" title="Viewing"></div>
+            <div class="tracker-step done" title="Accepted"></div>
+          </div>
+          <div class="tracker-label done">Accepted</div>
+        </td>
+        <td></td>
+      </tr>
+      <tr>
+        <td>#CLM1003</td>
+        <td>TV 55"</td>
+        <td>Electronics</td>
+        <td>950</td>
+        <td>2025-10-22</td>
+        <td>
+          <div class="status-tracker">
+            <div class="tracker-step done" title="Claim Received"></div>
+            <div class="tracker-step done" title="Viewing"></div>
+            <div class="tracker-step rejected" title="Rejected"></div>
+          </div>
+          <div class="tracker-label rejected">Rejected</div>
+        </td>
+        <td>Damaged beyond warranty coverage</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <footer>
+    © 2025 Claim Portal. All rights reserved.
+  </footer>
+</div>
+
+<script>
+function viewDetails(claimId) {
+  alert("Viewing details for " + claimId + "...");
+}
+</script>
+</body>
+</html>
