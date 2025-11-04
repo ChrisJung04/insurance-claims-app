@@ -58,18 +58,19 @@ body { display: flex; height: 100vh; background-color: #f8fafc; color: #333; }
 footer { text-align: center; padding: 1rem; color: #64748b; font-size: 0.9rem; margin-top: 2rem; }
 </style>
 </head>
-<body>
+<body class="agent-dashboard">
 
-<!-- Sidebar -->
-<aside class="sidebar">
-  <h2>Agent Dashboard</h2>
-  <ul class="nav-links">
-    <li><a href="#">Overview</a></li>
-    <li><a href="#" class="active">Messages</a></li>
-    <li><a href="#">Profile</a></li>
-    <li><a href="#">Logout</a></li>
-  </ul>
-</aside>
+  <aside class="sidebar">
+    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+    <ul class="nav-links">
+      <li><a href="agentDash.html" class="active">Dashboard</a></li>
+      <li><a href="agentView.html">Assigned Claims</a></li>
+      <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
+      <li><a href="#">Messages</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </aside>
 
 <!-- Main Content -->
 <main class="main-content">
