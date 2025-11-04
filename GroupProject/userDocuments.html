@@ -60,20 +60,20 @@ textarea { width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid #c
 footer { text-align: center; padding: 1rem; color: #64748b; font-size: 0.9rem; margin-top: 2rem; }
 </style>
 </head>
-<body>
+<body class="dashboard-page">
 
-<!-- Sidebar -->
-<div class="sidebar">
-  <h2>Customer Dashboard</h2>
-  <ul class="nav-links">
-    <li><a href="#">File a Claim</a></li>
-    <li><a href="#">Submitted Claims</a></li>
-    <li><a href="#">Messages</a></li>
-    <li><a href="#" class="active">Upload Documents</a></li>
-    <li><a href="#">My Profile</a></li>
-    <li><a href="#">Logout</a></li>
-  </ul>
-</div>
+  <aside class="sidebar">
+    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+    <ul class="nav-links">
+      <li><a href="userDash.html" class="active">Dashboard</a></li>
+      <li><a href="userMessages.html" id="viewMessagesBtn">View Agent Messages</a></li>
+      <li><a href="userViewClaim.html">View Claims</a></li>
+      <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
+      <li><a href="#" id="uploadClaimBtn">Upload Claim Documents</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </aside>
 
 <!-- Main Content -->
 <div class="main-content">
