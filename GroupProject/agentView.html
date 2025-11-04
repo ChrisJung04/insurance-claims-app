@@ -80,18 +80,19 @@ button { padding:0.5rem 1rem; border-radius:8px; border:none; cursor:pointer; tr
 footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
 </style>
 </head>
-<body>
+<body class="agent-dashboard">
 
-<div class="sidebar">
-  <h2>HomeSecure</h2>
-  <ul class="nav-links">
-    <li><a href="#" class="active">View Claims</a></li>
-    <li><a href="agent_completed_claims.html">Completed Claims</a></li>
-    <li><a href="agent_messages.html">Messages</a></li>
-    <li><a href="agent_profile.html">Profile</a></li>
-    <li><a href="logout.html">Logout</a></li>
-  </ul>
-</div>
+  <aside class="sidebar">
+    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+    <ul class="nav-links">
+      <li><a href="agentDash.html" class="active">Dashboard</a></li>
+      <li><a href="#">Assigned Claims</a></li>
+      <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
+      <li><a href="agentMessages.html">Messages</a></li>
+      <li><a href="profile.html">Profile</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </aside>
 
 <div class="main-content">
   <div class="topbar">
