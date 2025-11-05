@@ -1,19 +1,10 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-import {
-  getFirestore, collection, query, orderBy, onSnapshot,
-  updateDoc, doc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
+// dashboard.js
+import { db } from './firebaseInit.js';
+import { collection, query, orderBy, onSnapshot, doc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
 
 const tbody = document.getElementById("approvalTable");
+if(!tbody) return; // Only run on dashboard page
+
 const colRef = collection(db, "superuser_requests"); 
 const q = query(colRef, orderBy("createdAt", "desc"));
 
@@ -48,7 +39,6 @@ onSnapshot(q, (snap) => {
   document.getElementById("deniedCount").innerText = denied;
 });
 
-
 tbody.addEventListener("click", async (e) => {
   if (!(e.target instanceof HTMLElement)) return;
   const id = e.target.getAttribute("data-id");
@@ -64,3 +54,4 @@ tbody.addEventListener("click", async (e) => {
     await updateDoc(docRef, { status: "rejected", rejectionReason: reason, updatedAt: serverTimestamp() });
   }
 });
+
