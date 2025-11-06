@@ -1,36 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Customer Dashboard - Upload Documents</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<!-- <link rel="stylesheet" href="style.css"> -->
+
+<!-- Fonts & Global Styles -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/x-icon" href="img/logo.png">
-  
+<link rel="stylesheet" href="style.css">
+
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
-body { display: flex; min-height: 100vh; background-color: #f8fafc; color: #333; }
+/* Upload-page specific styling */
+.form-container {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  max-width: 700px;
+  margin: 0 auto;
+}
 
-/* Sidebar */
-.sidebar { width: 250px; background-color: #0f172a; color: white; flex-shrink: 0; display: flex; flex-direction: column; padding: 2rem 1rem; }
-.sidebar h2 { color: #38bdf8; margin-bottom: 2rem; text-align: center; font-weight: 600; }
-.nav-links { list-style: none; }
-.nav-links li { margin-bottom: 1.5rem; }
-.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 500; padding: 0.7rem 1rem; display: block; border-radius: 8px; transition: all 0.3s ease; }
-.nav-links a:hover, .nav-links a.active { background-color: #1e293b; color: #38bdf8; }
+.form-container h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text-dark, #0f172a);
+  text-align: center;
+}
 
-/* Main Content */
-.main-content { flex-grow: 1; padding: 2rem 3rem; overflow-y: auto; }
-.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
-.topbar h1 { font-size: 1.6rem; color: #0f172a; font-weight: 600; }
-.user-info { font-size: 0.95rem; color: #475569; background: #f1f5f9; padding: 0.6rem 1rem; border-radius: 8px; }
-
-/* Form Container */
-.form-container { background-color: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); max-width: 700px; margin: 0 auto; }
-.form-container h2 { margin-bottom: 1.5rem; color: #0f172a; text-align: center; }
-
-/* Drag & Drop */
+/* Drag & Drop area */
 .drop-zone {
   border: 2px dashed #cbd5e1;
   border-radius: 12px;
@@ -40,127 +37,182 @@ body { display: flex; min-height: 100vh; background-color: #f8fafc; color: #333;
   cursor: pointer;
   background-color: #f1f5f9;
 }
-.drop-zone.dragover { border-color: #3b82f6; background-color: #e0f2fe; }
-.drop-zone p { font-size: 1rem; color: #475569; margin-bottom: 0.5rem; }
 
-/* File Preview */
-.file-list { margin-top: 1rem; }
-.file-item { display: flex; justify-content: space-between; align-items: center; background: #f1f5f9; padding: 0.5rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; }
-.file-item span { color: #0f172a; }
-.remove-btn { background: #ef4444; color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 6px; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
-.remove-btn:hover { background: #b91c1c; }
+.drop-zone.dragover {
+  border-color: #3b82f6;
+  background-color: #e0f2fe;
+}
 
-/* Notes */
-textarea { width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid #cbd5e1; resize: vertical; font-size: 0.95rem; margin-top: 1rem; }
+.drop-zone p {
+  font-size: 1rem;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
 
-/* Buttons */
-.upload-btn { background-color: #3b82f6; color: white; padding: 0.8rem 1.5rem; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; font-size: 1rem; margin-top: 1rem; width: 100%; }
-.upload-btn:hover { background-color: #1d4ed8; }
+/* File preview list */
+.file-list {
+  margin-top: 1rem;
+}
 
-footer { text-align: center; padding: 1rem; color: #64748b; font-size: 0.9rem; margin-top: 2rem; }
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f1f5f9;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.file-item span {
+  color: #0f172a;
+}
+
+.remove-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.8rem;
+}
+
+.remove-btn:hover {
+  background: #b91c1c;
+}
+
+textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  resize: vertical;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+}
+
+.upload-btn {
+  background-color: var(--primary, #3b82f6);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.upload-btn:hover {
+  background-color: var(--primary-dark, #1d4ed8);
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 2rem;
+}
 </style>
 </head>
 
 <body class="dashboard-page">
-
+  <!-- Sidebar (uses style.css) -->
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
-      <li><a href="userDash.html" class="active">Dashboard</a></li>
+      <li><a href="userDash.html">Dashboard</a></li>
       <li><a href="userMessages.html" id="viewMessagesBtn">View Agent Messages</a></li>
       <li><a href="userViewClaim.html">View Claims</a></li>
       <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
-      <li><a href="#" id="uploadClaimBtn">Upload Claim Documents</a></li>
+      <li><a href="#" id="uploadClaimBtn" class="active">Upload Claim Documents</a></li>
       <li><a href="userProfile.html">Profile</a></li>
       <li><a href="#">Logout</a></li>
     </ul>
   </aside>
 
-<!-- Main Content -->
-<div class="main-content">
-  <div class="topbar">
-    <h1>Upload Additional Documents</h1>
-    <div class="user-info">
-      Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="topbar">
+      <h1>Upload Additional Documents</h1>
+      <div class="user-info">
+        Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+      </div>
     </div>
+
+    <div class="form-container">
+      <h2>Requested by Agent for Claim #CLM1003</h2>
+
+      <div class="drop-zone" id="dropZone">
+        <p>Drag & drop files here or click to select files</p>
+        <input type="file" id="fileInput" multiple style="display:none;">
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <textarea id="notes" rows="4" placeholder="Add any additional notes or context for the agent..."></textarea>
+
+      <button class="upload-btn" id="uploadBtn">Upload Documents</button>
+    </div>
+
+    <footer>© 2025 Claim Portal. All rights reserved.</footer>
   </div>
 
-  <div class="form-container">
-    <h2>Requested by Agent for Claim #CLM1003</h2>
-    <div class="drop-zone" id="dropZone">
-      <p>Drag & drop files here or click to select files</p>
-      <input type="file" id="fileInput" multiple style="display:none;">
-    </div>
-    <div class="file-list" id="fileList"></div>
+  <script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileList = document.getElementById('fileList');
+  let filesArray = [];
 
-    <textarea id="notes" rows="4" placeholder="Add any additional notes or context for the agent..."></textarea>
-    <button class="upload-btn" id="uploadBtn">Upload Documents</button>
-  </div>
-
-  <footer>
-    © 2025 Claim Portal. All rights reserved.
-  </footer>
-</div>
-
-<script>
-const dropZone = document.getElementById('dropZone');
-const fileInput = document.getElementById('fileInput');
-const fileList = document.getElementById('fileList');
-let filesArray = [];
-
-// Open file dialog
-dropZone.addEventListener('click', () => fileInput.click());
-
-// Handle file selection
-fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-
-// Drag & drop events
-dropZone.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  dropZone.classList.add('dragover');
-});
-dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-dropZone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropZone.classList.remove('dragover');
-  handleFiles(e.dataTransfer.files);
-});
-
-function handleFiles(selectedFiles) {
-  for(let file of selectedFiles) {
-    filesArray.push(file);
-  }
-  renderFileList();
-}
-
-function renderFileList() {
-  fileList.innerHTML = '';
-  filesArray.forEach((file, index) => {
-    const div = document.createElement('div');
-    div.className = 'file-item';
-    div.innerHTML = `<span>${file.name}</span><button class="remove-btn" onclick="removeFile(${index})">Remove</button>`;
-    fileList.appendChild(div);
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
   });
-}
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
 
-function removeFile(index) {
-  filesArray.splice(index, 1);
-  renderFileList();
-}
-
-// Simulate upload
-document.getElementById('uploadBtn').addEventListener('click', () => {
-  if(filesArray.length === 0) {
-    alert('Please select at least one file to upload.');
-    return;
+  function handleFiles(selectedFiles) {
+    for (let file of selectedFiles) filesArray.push(file);
+    renderFileList();
   }
-  const notes = document.getElementById('notes').value;
-  alert(`${filesArray.length} file(s) uploaded successfully!\nNotes: ${notes}`);
-  filesArray = [];
-  renderFileList();
-  document.getElementById('notes').value = '';
-});
-</script>
 
+  function renderFileList() {
+    fileList.innerHTML = '';
+    filesArray.forEach((file, index) => {
+      const div = document.createElement('div');
+      div.className = 'file-item';
+      div.innerHTML = `<span>${file.name}</span>
+      <button class="remove-btn" onclick="removeFile(${index})">Remove</button>`;
+      fileList.appendChild(div);
+    });
+  }
+
+  function removeFile(index) {
+    filesArray.splice(index, 1);
+    renderFileList();
+  }
+
+  document.getElementById('uploadBtn').addEventListener('click', () => {
+    if (filesArray.length === 0) {
+      alert('Please select at least one file to upload.');
+      return;
+    }
+    const notes = document.getElementById('notes').value;
+    alert(`${filesArray.length} file(s) uploaded successfully!\\nNotes: ${notes}`);
+    filesArray = [];
+    renderFileList();
+    document.getElementById('notes').value = '';
+  });
+  </script>
 </body>
 </html>
