@@ -4,15 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HomeSecure - Review Customer Claims</title>
-<!-- <link rel="stylesheet" href="style.css"> -->
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 
 <style>
-/* ===== DASHBOARD BASE STYLE ===== */
+
 * { box-sizing: border-box; margin:0; padding:0; font-family: "Poppins", sans-serif; }
 body { display: flex; height: 100vh; background-color: #f8fafc; color: #333; }
 
-/* Sidebar */
+
 .sidebar { width: 250px; background-color: #0f172a; color: white; flex-shrink:0; display: flex; flex-direction: column; padding: 2rem 1rem; }
 .sidebar h2 { color: #38bdf8; margin-bottom: 2rem; text-align:center; }
 .nav-links { list-style:none; }
@@ -20,7 +19,7 @@ body { display: flex; height: 100vh; background-color: #f8fafc; color: #333; }
 .nav-links a { color:#e2e8f0; text-decoration:none; font-weight:500; padding:0.7rem 1rem; display:block; border-radius:8px; transition: all 0.3s ease; }
 .nav-links a:hover, .nav-links a.active { background-color:#1e293b; color:#38bdf8; }
 
-/* Main Content */
+
 .main-content { flex-grow:1; padding:2rem 3rem; overflow-y:auto; }
 .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
 .topbar h1 { font-size:1.6rem; color:#0f172a; }
@@ -80,19 +79,20 @@ button { padding:0.5rem 1rem; border-radius:8px; border:none; cursor:pointer; tr
 footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
 </style>
 </head>
+
 <body class="agent-dashboard">
 
-  <aside class="sidebar">
-    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
-    <ul class="nav-links">
-      <li><a href="agentDash.html" class="active">Dashboard</a></li>
-      <li><a href="#">Assigned Claims</a></li>
-      <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
-      <li><a href="agentMessages.html">Messages</a></li>
-      <li><a href="agentProfile.html">Profile</a></li>
-      <li><a href="#">Logout</a></li>
-    </ul>
-  </aside>
+<aside class="sidebar">
+  <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+  <ul class="nav-links">
+    <li><a href="agentDash.html">Dashboard</a></li>
+    <li><a href="#" class="active">Assigned Claims</a></li>
+    <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
+    <li><a href="agentMessages.html">Messages</a></li>
+    <li><a href="agentProfile.html">Profile</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</aside>
 
 <div class="main-content">
   <div class="topbar">
@@ -102,6 +102,7 @@ footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
 
   <h2 class="section-title">Pending Customer Claims</h2>
 
+ 
   <table>
     <thead>
       <tr>
@@ -113,30 +114,7 @@ footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
         <th>Action</th>
       </tr>
     </thead>
-    <tbody id="claimsTable">
-      <tr>
-        <td>#C1023</td>
-        <td>Ali Khan</td>
-        <td>Oct 30, 2025</td>
-        <td>Broken Window Sensor</td>
-        <td><button class="view-btn" onclick="openModal('img/window.jpg', 'Broken window sensor in living room')">View</button></td>
-        <td>
-          <button class="approve-btn" onclick="approveClaim('C1023')">Approve</button>
-          <button class="reject-btn" onclick="rejectClaim('C1023')">Reject</button>
-        </td>
-      </tr>
-      <tr>
-        <td>#C1024</td>
-        <td>Fatima Zahra</td>
-        <td>Oct 31, 2025</td>
-        <td>Camera Not Recording</td>
-        <td><button class="view-btn" onclick="openModal('img/camera.jpg', 'Customer reports camera not recording footage')">View</button></td>
-        <td>
-          <button class="approve-btn" onclick="approveClaim('C1024')">Approve</button>
-          <button class="reject-btn" onclick="rejectClaim('C1024')">Reject</button>
-        </td>
-      </tr>
-    </tbody>
+    <tbody id="claimsTable"></tbody>
   </table>
 
   <footer>
@@ -144,7 +122,7 @@ footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
   </footer>
 </div>
 
-<!-- Modal -->
+
 <div id="imageModal" class="modal">
   <div class="modal-content">
     <img id="claimImage" src="" alt="Claim Image">
@@ -153,29 +131,8 @@ footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
   </div>
 </div>
 
-<script>
-// Open modal to view image and description
-function openModal(imageSrc, description) {
-  document.getElementById('imageModal').style.display = 'block';
-  document.getElementById('claimImage').src = imageSrc;
-  document.getElementById('claimDescription').innerText = description;
-}
 
-// Close modal
-function closeModal() {
-  document.getElementById('imageModal').style.display = 'none';
-}
-
-// Approve claim
-function approveClaim(id) {
-  alert(`Claim ${id} has been approved.`);
-}
-
-// Reject claim
-function rejectClaim(id) {
-  alert(`Claim ${id} has been rejected.`);
-}
-</script>
+<script type="module" src="./agent_view_claims.js"></script>
 
 </body>
 </html>
