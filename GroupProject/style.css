@@ -772,6 +772,64 @@ body.supervisor-dashboard {
     background-color: #ea580c;
 }
 
+/* ====================================================
+   Dashboard Claim Form Styling Override
+   ==================================================== */
+.dashboard-page .form-section {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    max-width: 600px; /* optional, controls form width */
+}
+
+.dashboard-page .form-section h2 {
+    color: #0077b6;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.dashboard-page form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #0f172a;
+}
+
+.dashboard-page form input,
+.dashboard-page form textarea,
+.dashboard-page form select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.dashboard-page form input[type="file"] {
+    border: none;
+    background: #f1f5f9;
+    cursor: pointer;
+}
+
+.dashboard-page form button {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 500;
+}
+
+.dashboard-page form button:hover {
+    background-color: #1d4ed8;
+}
+
 
 /* Messages container */
 .dashboard-page .message-container,
@@ -786,6 +844,360 @@ body.supervisor-dashboard {
     text-align: center;
     color: #64748b;
 }
+
+/* =========================
+   Messages / Table Styling
+   ========================= */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 2rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+td {
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Message Badges */
+.message-type {
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+.message-type.info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.message-type.warning {
+    background-color: #facc15;
+    color: #1e293b;
+}
+
+.message-type.urgent {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Buttons */
+.view-btn {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.view-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* ====================================================
+   PROFILE PAGE STYLES
+   ==================================================== */
+.dashboard-page .profile-card {
+    background-color: white;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: auto;
+}
+
+.dashboard-page .profile-card h2 {
+    color: #0077b6;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.dashboard-page .profile-pic-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-page .profile-pic-container img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid #38bdf8;
+}
+
+.dashboard-page .profile-pic-container label {
+    cursor: pointer;
+    color: #3b82f6;
+    font-weight: 500;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.dashboard-page #profileForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.dashboard-page #profileForm label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.3rem;
+}
+
+.dashboard-page #profileForm input,
+.dashboard-page #profileForm select,
+.dashboard-page #profileForm textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+.dashboard-page #profileForm input:focus,
+.dashboard-page #profileForm select:focus,
+.dashboard-page #profileForm textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.dashboard-page .button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.dashboard-page .save-btn {
+    background-color: #38bdf8;
+    color: white;
+    font-weight: 600;
+}
+
+.dashboard-page .save-btn:hover {
+    background-color: #0ea5e9;
+}
+
+.dashboard-page .cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 500;
+}
+
+.dashboard-page .cancel-btn:hover {
+    background-color: #cbd5e1;
+}
+
+/* Tracker Steps for Submitted Claims */
+.dashboard-page .status-tracker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 0.4rem;
+}
+
+.dashboard-page .tracker-step {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+}
+
+/* Status Tracker */
+.status-tracker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.tracker-step {
+  width: 100px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e2e8f0;
+}
+
+.tracker-step.done {
+  background-color: #22c55e;
+}
+
+.tracker-step.active {
+  background-color: #3b82f6;
+}
+
+.tracker-step.rejected {
+  background-color: #ef4444;
+}
+
+.tracker-label {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+.tracker-label.done { color: #22c55e; }
+.tracker-label.active { color: #3b82f6; }
+.tracker-label.rejected { color: #ef4444; }
+
+/* ---------- PROFILE PAGE ---------- */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: auto;
+}
+
+.profile-card h2 {
+    color: #0077b6;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-pic-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.profile-pic-container img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid #38bdf8;
+}
+
+.profile-pic-container label {
+    cursor: pointer;
+    color: #3b82f6;
+    font-weight: 500;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+form.profile-form,
+.profile-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.3rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+button.save-btn {
+    background-color: #38bdf8;
+    color: white;
+    font-weight: 600;
+}
+
+button.save-btn:hover {
+    background-color: #0ea5e9;
+}
+
+button.cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 500;
+}
+
+button.cancel-btn:hover {
+    background-color: #cbd5e1;
+}
+
+/* Profile Page Buttons */
+.profile-card .button-group button.save-btn {
+    background-color: #38bdf8;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.profile-card .button-group button.save-btn:hover {
+    background-color: #0ea5e9;
+}
+
+.profile-card .button-group button.cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 500;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.profile-card .button-group button.cancel-btn:hover {
+    background-color: #cbd5e1;
+}
+
 
 /* Footer */
 .dashboard-page footer,
