@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Superuser Dashboard | Agent Actions Approvals</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== DASHBOARD BASE STYLE ===== */
+* { box-sizing: border-box; margin:0; padding:0; font-family: "Poppins", sans-serif; }
+body { display: flex; height: 100vh; background-color: #f8fafc; color: #333; }
+
+/* Sidebar */
+.sidebar { 
+    width: 250px; 
+    background-color: #0f172a; 
+    color: white; 
+    flex-shrink:0; 
+    display: flex; 
+    flex-direction: column; 
+    padding: 2rem 1rem; 
+}
+.sidebar h2 { 
+    color: #38bdf8; 
+    margin-bottom: 2rem; 
+    text-align:center; 
+}
+.nav-links { list-style:none; }
+.nav-links li { margin-bottom:1.5rem; }
+.nav-links a { 
+    color:#e2e8f0; 
+    text-decoration:none; 
+    font-weight:500; 
+    padding:0.7rem 1rem; 
+    display:block; 
+    border-radius:8px; 
+    transition: all 0.3s ease; 
+}
+.nav-links a:hover, 
+.nav-links a.active { 
+    background-color:#1e293b; 
+    color:#38bdf8; 
+}
+
+/* Main Content */
+.main-content { flex-grow:1; padding:2rem 3rem; overflow-y:auto; }
+.topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; }
+.topbar h1 { font-size:1.6rem; color:#0f172a; }
+
+h2.section-title { margin-bottom:1rem; color:#0f172a; font-size:1.3rem; }
+
+/* Cards */
+.cards { display:flex; flex-wrap:wrap; gap:1.5rem; margin-bottom:2rem; }
+.card { background-color:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); padding:1.5rem; flex:1; min-width:240px; transition: all 0.3s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: 0 6px 12px rgba(0,0,0,0.08); }
+.card h3 { color:#0077b6; font-size:1.1rem; margin-bottom:0.5rem; }
+.card p { color:#475569; font-size:0.95rem; }
+
+/* Table */
+table { width:100%; border-collapse:collapse; background-color:white; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.05); margin-bottom:2rem; }
+th, td { text-align:left; padding:1rem; border-bottom:1px solid #e2e8f0; vertical-align: top; }
+th { background-color:#f1f5f9; color:#0f172a; font-weight:600; }
+tr:hover { background-color:#f8fafc; }
+
+/* Buttons */
+button { 
+    padding:0.5rem 1rem; 
+    border-radius:8px; 
+    border:none; 
+    cursor:pointer; 
+    transition:background-color 0.3s ease; 
+    font-size:0.9rem; 
+    margin-right:0.3rem; 
+}
+.approve-btn { background-color:#22c55e; color:white; }
+.approve-btn:hover { background-color:#16a34a; }
+.reject-btn { background-color:#ef4444; color:white; }
+.reject-btn:hover { background-color:#b91c1c; }
+.view-btn { background-color:#3b82f6; color:white; }
+.view-btn:hover { background-color:#1d4ed8; }
+
+footer { text-align:center; padding:1rem; color:#64748b; font-size:0.9rem; }
+
+/* Supervisor Button Section */
+.supervisor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>HomeSecure</h2>
+  <ul class="nav-links">
+    <li><a href="#">Agent Approvals</a></li>
+    <li><a href="#" class="active">Agent Actions Approvals</a></li>
+    <li><a href="#">Profile</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1>Agent Actions Review</h1>
+    <button class="view-btn" onclick="refreshActions()">Refresh</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Pending Reviews</h3>
+      <p id="pendingActions">4</p>
+    </div>
+    <div class="card">
+      <h3>Approved Actions</h3>
+      <p id="approvedActions">2</p>
+    </div>
+    <div class="card">
+      <h3>Rejected Actions</h3>
+      <p id="rejectedActions">1</p>
+    </div>
+  </div>
+
+  <div class="supervisor-actions">
+    <button class="approve-btn" onclick="approveAll()">Approve All</button>
+    <button class="reject-btn" onclick="rejectAll()">Reject All</button>
+  </div>
+
+  <h2 class="section-title">Recent Agent Activities</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Agent Name</th>
+        <th>Claim ID</th>
+        <th>Action Taken</th>
+        <th>Details</th>
+        <th>Supervisor Decision</th>
+      </tr>
+    </thead>
+    <tbody id="actionsTable"></tbody>
+  </table>
+
+  <footer>
+    &copy; 2025 HomeSecure Dashboard | Superuser Panel
+  </footer>
+</div>
+
+<script>
+// Dummy data for agent actions
+const agentActions = [
+  { agent: "Jane Doe", claimID: "CLM1023", action: "Approved Claim", details: "Claim approved after evidence review.", decision: "Pending" },
+  { agent: "Emily Gilmore", claimID: "CLM1045", action: "Rejected Claim", details: "Evidence found insufficient.", decision: "Pending" },
+  { agent: "John Smith", claimID: "CLM1087", action: "Requested Additional Docs", details: "Asked customer for receipts.", decision: "Approved" },
+  { agent: "Kat Regan", claimID: "CLM1099", action: "Closed Claim", details: "Customer withdrew request.", decision: "Rejected" },
+ 
+];
+
+function renderActions() {
+  const tbody = document.getElementById("actionsTable");
+  tbody.innerHTML = "";
+  agentActions.forEach((a, index) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${a.agent}</td>
+      <td>${a.claimID}</td>
+      <td>${a.action}</td>
+      <td>${a.details}</td>
+      <td>
+        ${a.decision === "Pending" ? `
+          <button class="approve-btn" onclick="updateAction(${index}, 'Approved')">Approve</button>
+          <button class="reject-btn" onclick="updateAction(${index}, 'Rejected')">Reject</button>
+        ` : `<span style="color:${a.decision === 'Approved' ? '#22c55e' : '#ef4444'}; font-weight:600;">${a.decision}</span>`}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+  updateStats();
+}
+
+function updateAction(index, decision) {
+  agentActions[index].decision = decision;
+  renderActions();
+}
+
+function approveAll() {
+  agentActions.forEach(a => { if (a.decision === "Pending") a.decision = "Approved"; });
+  alert("All pending actions have been approved!");
+  renderActions();
+}
+
+function rejectAll() {
+  agentActions.forEach(a => { if (a.decision === "Pending") a.decision = "Rejected"; });
+  alert("All pending actions have been rejected!");
+  renderActions();
+}
+
+function updateStats() {
+  const pending = agentActions.filter(a => a.decision === "Pending").length;
+  const approved = agentActions.filter(a => a.decision === "Approved").length;
+  const rejected = agentActions.filter(a => a.decision === "Rejected").length;
+  document.getElementById("pendingActions").innerText = pending;
+  document.getElementById("approvedActions").innerText = approved;
+  document.getElementById("rejectedActions").innerText = rejected;
+}
+
+function refreshActions() {
+  alert("Action table refreshed!");
+  renderActions();
+}
+
+document.addEventListener("DOMContentLoaded", renderActions);
+</script>
+
+</body>
+</html>
