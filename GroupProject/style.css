@@ -805,3 +805,14 @@ body.supervisor-dashboard {
         align-items: center;
     }
 }
+
+/* Sidebar home link styling */
+.sidebar .home-link {
+    color: #38bdf8;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar .home-link:hover {
+    opacity: 0.8;
+}
