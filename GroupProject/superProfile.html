@@ -203,43 +203,10 @@
     </footer>
   </main>
 
-  <script>
-    // Profile Picture Preview
-    document.getElementById('profilePicInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          document.getElementById('profilePic').src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    // Reset form
-    function resetForm() {
-      document.getElementById('profileForm').reset();
-      document.getElementById('profilePic').src = 'img/default-profile.png';
-      alert('Changes have been canceled.');
-    }
-
-    // Save changes
-    document.getElementById('profileForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const data = {
-        name: document.getElementById('fullName').value,
-        email: document.getElementById('email').value,
-        phone: document.getElementById('phone').value,
-        bio: document.getElementById('bio').value
-      };
-      alert(`Profile updated successfully!\n\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}`);
-    });
-  </script>
-
-  <script type="module">
-    import './firebaseInit.js';
-    import './profile.js';
-  </script>
+<script type="module">
+  import './firebaseInit.js';
+  import './superuser.js';
+</script>
 
 </body>
 </html>
