@@ -28,27 +28,28 @@
     <h2>Edit Your Information</h2>
 
     <div class="profile-pic-container">
-      <img id="profilePic" src="img/default-profile.png" alt="Profile Picture">
-      <input type="file" id="profilePicInput" accept="image/*">
+      <img id="profilePic" src="https://via.placeholder.com/100" alt="Profile Picture">
+      <label for="profilePicInput" style="cursor: pointer; color: #38bdf8; font-size: 0.9rem; margin-top: 0.5rem;">Change Photo</label>
+      <input type="file" id="profilePicInput" accept="image/*" style="display: none;">
     </div>
 
     <form id="profileForm">
-      <div>
+      <div class="form-group">
         <label for="fullName">Full Name</label>
         <input type="text" id="fullName" name="fullName" value="Superuser Admin" required>
       </div>
 
-      <div>
+      <div class="form-group">
         <label for="email">Email Address</label>
         <input type="email" id="email" name="email" value="superuser@example.com" required>
       </div>
 
-      <div>
+      <div class="form-group">
         <label for="phone">Phone Number</label>
         <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567" required>
       </div>
 
-      <div>
+      <div class="form-group">
         <label for="bio">About You</label>
         <textarea id="bio" name="bio" rows="3">Superuser with full system access.</textarea>
       </div>
@@ -68,11 +69,12 @@
 <script>
 function resetForm() {
   document.getElementById('profileForm').reset();
+  alert('Changes cancelled');
 }
 
 document.getElementById('profileForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  alert('Profile updated successfully!');
+  alert('✅ Profile updated successfully!');
 });
 
 // Profile picture preview
