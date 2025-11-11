@@ -155,10 +155,99 @@ document.getElementById('profileForm').addEventListener('submit', function(e) {
 });
 </script>
 
+<!-- Firebase and Profile Logic -->
 <script type="module">
-  import './firebaseInit.js';
-  import './superuser.js';
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+  import {
+    getAuth,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+  // 🔹 Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
+    authDomain: "house-inventory-manager-a0c6f.firebaseapp.com",
+    projectId: "house-inventory-manager-a0c6f",
+  };
+
+  // 🔹 Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // 🔹 Form Elements
+  const form = document.getElementById("profileForm");
+  const fullNameEl = document.getElementById("fullName");
+  const emailEl = document.getElementById("email");
+  const phoneEl = document.getElementById("phone");
+  const bioEl = document.getElementById("bio");
+
+  // --- Load user data ---
+  async function loadUserData(uid) {
+    const ref = doc(db, "users", uid);
+    const snap = await getDoc(ref);
+    if (!snap.exists()) return;
+    const data = snap.data();
+
+    if (data.name) fullNameEl.value = data.name;
+    if (data.email) emailEl.value = data.email;
+    if (data.phone) phoneEl.value = data.phone;
+    if (data.bio) bioEl.value = data.bio;
+  }
+
+  // --- Save user data ---
+  async function saveUserData(uid) {
+    const ref = doc(db, "users", uid);
+    const payload = {
+      name: fullNameEl.value.trim(),
+      email: emailEl.value.trim(),
+      phone: phoneEl.value.trim(),
+      bio: bioEl.value.trim(),
+      updatedAt: serverTimestamp(),
+    };
+    await setDoc(ref, payload, { merge: true });
+  }
+
+  // --- Auth listener ---
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      console.warn("⚠️ No signed-in user. Using placeholder data.");
+      return;
+    }
+    // Prefill from Firebase Auth if Firestore doc missing
+    fullNameEl.value = user.displayName || "";
+    emailEl.value = user.email || "";
+    await loadUserData(user.uid);
+  });
+
+  // --- Form submission ---
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const user = auth.currentUser;
+    if (!user) {
+      alert("You must be signed in to save changes.");
+      return;
+    }
+    try {
+      await saveUserData(user.uid);
+      alert("✅ Profile updated successfully!");
+    } catch (err) {
+      console.error(err);
+      alert("❌ Failed to save profile. Check console for details.");
+    }
+  });
+
+  // --- Cancel button ---
+  window.resetForm = function() {
+    form.reset();
+    alert("Changes canceled.");
+  };
 </script>
 
-</body>
-</html>
