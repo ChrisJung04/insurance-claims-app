@@ -54,17 +54,20 @@
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import { 
-  getFirestore, collection, getDocs, doc, getDoc, setDoc, updateDoc 
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+  getFirestore, collection, getDocs, doc, getDoc, updateDoc, query, where 
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 // Firebase Config
 const firebaseConfig = {
   apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
   authDomain: "house-inventory-manager-a0c6f.firebaseapp.com",
   projectId: "house-inventory-manager-a0c6f",
+  storageBucket: "house-inventory-manager-a0c6f.firebasestorage.app",
+  messagingSenderId: "57099653619",
+  appId: "1:57099653619:web:84b76a502af09f60194286"
 };
 
 // Initialize Firebase
@@ -77,44 +80,49 @@ const pendingCountEl = document.getElementById("pendingCount");
 const approvedCountEl = document.getElementById("approvedCount");
 const deniedCountEl = document.getElementById("deniedCount");
 
+// --- Load all agent requests ---
 async function loadRequests() {
   approvalTable.innerHTML = "";
-  const snapshot = await getDocs(collection(db, "agentRequests"));
+
+  const q = query(collection(db, "roleRequests"), where("requestedRole", "==", "agent"));
+  const snapshot = await getDocs(q);
   const requests = [];
-  
+
   for (const docSnap of snapshot.docs) {
     const req = docSnap.data();
     req.id = docSnap.id;
-    
+
     // fetch user info
-    const userSnap = await getDoc(doc(db, "users", req.user_id.toString()));
+    const userSnap = await getDoc(doc(db, "users", req.requesterUid));
     const userData = userSnap.exists() ? userSnap.data() : {};
-    
+
     requests.push({
       ...req,
       name: userData.name || "Unknown",
       email: userData.email || "Unknown",
-      reason: userData.bio || "",
+      reason: req.justification || ""
     });
   }
 
   renderTable(requests);
 }
 
+// --- Render table ---
 function renderTable(requests) {
   approvalTable.innerHTML = "";
   requests.forEach((req) => {
+    const decisionText = req.status === "pending" ? "Pending" : (req.status === "approved" ? "Approved" : "Rejected");
+
     const tr = document.createElement("tr");
-    const decisionText = req.is_approved === null ? "Pending" : req.is_approved ? "Approved" : "Rejected";
     tr.innerHTML = `
       <td>${req.name}</td>
       <td>${req.email}</td>
       <td>${req.reason}</td>
       <td>
-        ${req.is_approved === null ? `
-          <button class="approve-btn" onclick="updateDecision('${req.id}', true)">Approve</button>
-          <button class="reject-btn" onclick="updateDecision('${req.id}', false)">Deny</button>
-        ` : `<span style="color:${req.is_approved ? '#22c55e' : '#ef4444'}; font-weight:600;">${decisionText}</span>`}
+        ${req.status === "pending" ? `
+          <button class="approve-btn" onclick="updateDecision('${req.id}', 'approved')">Approve</button>
+          <button class="reject-btn" onclick="updateDecision('${req.id}', 'rejected')">Deny</button>
+        ` : `<span style="color:${req.status === 'approved' ? '#22c55e' : '#ef4444'}; font-weight:600;">${decisionText}</span>`}
       </td>
     `;
     approvalTable.appendChild(tr);
@@ -123,31 +131,32 @@ function renderTable(requests) {
   updateStats(requests);
 }
 
-async function updateDecision(requestId, approve) {
-  const reqRef = doc(db, "agentRequests", requestId);
-  await updateDoc(reqRef, { is_approved: approve });
+// --- Approve/Deny action ---
+window.updateDecision = async function(requestId, status) {
+  const reqRef = doc(db, "roleRequests", requestId);
+  await updateDoc(reqRef, { status });
 
-  if (approve) {
-    // Update user role to agent
+  if (status === "approved") {
     const reqSnap = await getDoc(reqRef);
-    const userId = reqSnap.data().user_id.toString();
-    const userRef = doc(db, "users", userId);
+    const userRef = doc(db, "users", reqSnap.data().requesterUid);
     await updateDoc(userRef, { role: "agent" });
   }
 
   loadRequests(); // refresh table
 }
 
+// --- Update dashboard stats ---
 function updateStats(requests) {
-  const pending = requests.filter(r => r.is_approved === null).length;
-  const approved = requests.filter(r => r.is_approved === true).length;
-  const denied = requests.filter(r => r.is_approved === false).length;
+  const pending = requests.filter(r => r.status === "pending").length;
+  const approved = requests.filter(r => r.status === "approved").length;
+  const denied = requests.filter(r => r.status === "rejected").length;
+
   pendingCountEl.innerText = pending;
   approvedCountEl.innerText = approved;
   deniedCountEl.innerText = denied;
 }
 
-// Load requests on page load
+// --- Load requests on page load ---
 onAuthStateChanged(auth, (user) => {
   if (user) loadRequests();
 });
