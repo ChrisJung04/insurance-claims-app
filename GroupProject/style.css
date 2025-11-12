@@ -772,6 +772,46 @@ body.supervisor-dashboard {
     background-color: #ea580c;
 }
 
+/* Message Badges */
+.message-type {
+    font-weight: 500;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    display: inline-block;
+}
+
+.message-type.info {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.message-type.warning {
+    background-color: #facc15;
+    color: #1e293b;
+}
+
+.message-type.urgent {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* Buttons */
+.view-btn {
+    background-color: #3b82f6;
+    color: white;
+    padding: 0.4rem 0.9rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.view-btn:hover {
+    background-color: #1d4ed8;
+}
+
 
 /* Messages container */
 .dashboard-page .message-container,
