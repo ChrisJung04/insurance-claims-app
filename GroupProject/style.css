@@ -827,6 +827,20 @@ body.supervisor-dashboard {
     color: #64748b;
 }
 
+/* Tracker */
+.status-tracker { display: flex; align-items: center; gap: 0.8rem; }
+.tracker-step {
+  width: 100px; height: 8px; border-radius: 4px;
+  background-color: #e2e8f0; position: relative;
+}
+.tracker-step.active { background-color: #3b82f6; }
+.tracker-step.done { background-color: #22c55e; }
+.tracker-step.rejected { background-color: #ef4444; }
+.tracker-label { font-size: 0.8rem; color: #475569; margin-top: 0.3rem; text-align: center; }
+.tracker-label.done { color: #22c55e; }
+.tracker-label.active { color: #3b82f6; }
+.tracker-label.rejected { color: #ef4444; }
+
 /* Footer */
 .dashboard-page footer,
 .agent-dashboard footer,
