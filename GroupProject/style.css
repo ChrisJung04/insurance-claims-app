@@ -798,6 +798,128 @@ body.supervisor-dashboard {
     background: none;
 }
 
+/* ---------- PROFILE PAGE ---------- */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: auto;
+}
+
+.profile-card h2 {
+    color: #0077b6;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.profile-pic-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.profile-pic-container img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 2px solid #38bdf8;
+}
+
+.profile-pic-container label {
+    cursor: pointer;
+    color: #3b82f6;
+    font-weight: 500;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+form.profile-form,
+.profile-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.3rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+button.save-btn {
+    background-color: #38bdf8;
+    color: white;
+    font-weight: 600;
+}
+
+button.save-btn:hover {
+    background-color: #0ea5e9;
+}
+
+button.cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 500;
+}
+
+button.cancel-btn:hover {
+    background-color: #cbd5e1;
+}
+
+/* Profile Page Buttons */
+.profile-card .button-group button.save-btn {
+    background-color: #38bdf8;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.profile-card .button-group button.save-btn:hover {
+    background-color: #0ea5e9;
+}
+
+.profile-card .button-group button.cancel-btn {
+    background-color: #e2e8f0;
+    color: #334155;
+    font-weight: 500;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.profile-card .button-group button.cancel-btn:hover {
+    background-color: #cbd5e1;
+}
+
 /* Responsive */
 @media(max-width: 768px){
     .features {
