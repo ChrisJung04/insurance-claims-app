@@ -5,124 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Customer Dashboard - File a Claim</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
-<!-- <link rel="stylesheet" href="style.css"> -->
+  <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/x-icon" href="img/logo.png">
-  
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
-    body { display: flex; min-height: 100vh; background-color: #f8fafc; color: #333; }
-
-    /* Sidebar */
-    .sidebar {
-      width: 250px;
-      background-color: #0f172a;
-      color: white;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 2rem 1rem;
-    }
-    .sidebar h2 {
-      color: #38bdf8;
-      margin-bottom: 2rem;
-      text-align: center;
-      font-weight: 600;
-    }
-    .nav-links { list-style: none; }
-    .nav-links li { margin-bottom: 1.5rem; }
-    .nav-links a {
-      color: #e2e8f0;
-      text-decoration: none;
-      font-weight: 500;
-      padding: 0.7rem 1rem;
-      display: block;
-      border-radius: 8px;
-      transition: all 0.3s ease;
-    }
-    .nav-links a:hover,
-    .nav-links a.active {
-      background-color: #1e293b;
-      color: #38bdf8;
-    }
-
-    /* Main content */
-    .main-content {
-      flex-grow: 1;
-      padding: 2rem 3rem;
-      overflow-y: auto;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 2rem;
-    }
-    .topbar h1 {
-      font-size: 1.6rem;
-      color: #0f172a;
-      font-weight: 600;
-    }
-    .user-info {
-      font-size: 0.95rem;
-      color: #475569;
-      background: #f1f5f9;
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
-    }
-
-    .form-section {
-      background-color: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      padding: 2rem;
-      margin-bottom: 2rem;
-    }
-    .form-section h2 {
-      color: #0077b6;
-      margin-bottom: 1rem;
-    }
-
-    form label {
-      display: block;
-      margin-bottom: 0.5rem;
-      font-weight: 500;
-      color: #0f172a;
-    }
-    form input, form textarea, form select {
-      width: 100%;
-      padding: 0.8rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      margin-bottom: 1rem;
-      font-size: 0.95rem;
-    }
-    form input[type="file"] {
-      border: none;
-      background: #f1f5f9;
-      cursor: pointer;
-    }
-    form button {
-      background-color: #3b82f6;
-      color: white;
-      padding: 0.8rem 1.5rem;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-      font-weight: 500;
-    }
-    form button:hover {
-      background-color: #1d4ed8;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1rem;
-      color: #64748b;
-      font-size: 0.9rem;
-    }
-  </style>
 </head>
 
 <body class="dashboard-page">
@@ -130,10 +14,10 @@
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
-      <li><a href="userDash.html" class="active">Dashboard</a></li>
-      <li><a href="userMessages.html" id="viewMessagesBtn">View Agent Messages</a></li>
+      <li><a href="userDash.html" >Dashboard</a></li>
+      <li><a href="userMessages.html">View Agent Messages</a></li>
       <li><a href="userViewClaim.html">View Claims</a></li>
-      <li><a href="#" id="addClaimBtn">Add New Claim</a></li>
+      <li><a href="#" id="addClaimBtn" class="active">Add New Claim</a></li>
       <li><a href="userDocuments.html" id="uploadClaimBtn">Upload Claim Documents</a></li>
       <li><a href="userProfile.html">Profile</a></li>
       <li><a href="#">Logout</a></li>
@@ -172,7 +56,7 @@
         <label for="itemPhotos">Upload Supporting Photos</label>
         <input type="file" id="itemPhotos" multiple accept="image/*" />
 
-        <button type="submit">Submit Claim</button>
+        <button type="submit" class="btn">Submit Claim</button>
       </form>
     </div>
 
