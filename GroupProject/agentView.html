@@ -7,19 +7,20 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
+
 <body class="agent-dashboard">
 
-  <aside class="sidebar">
-    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
-    <ul class="nav-links">
-      <li><a href="agentDash.html">Dashboard</a></li>
-      <li><a href="#" class="active">Assigned Claims</a></li>
-      <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
-      <li><a href="agentMessages.html">Messages</a></li>
-      <li><a href="agentProfile.html">Profile</a></li>
-      <li><a href="#">Logout</a></li>
-    </ul>
-  </aside>
+<aside class="sidebar">
+  <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+  <ul class="nav-links">
+    <li><a href="agentDash.html">Dashboard</a></li>
+    <li><a href="#" class="active">Assigned Claims</a></li>
+    <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
+    <li><a href="agentMessages.html">Messages</a></li>
+    <li><a href="agentProfile.html">Profile</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</aside>
 
 <div class="main-content">
   <div class="topbar">
@@ -29,6 +30,7 @@
 
   <h2 class="section-title">Pending Customer Claims</h2>
 
+ 
   <table>
     <thead>
       <tr>
@@ -39,28 +41,7 @@
         <th>Action</th>
       </tr>
     </thead>
-    <tbody id="claimsTable">
-      <tr>
-        <td>#C1023</td>
-        <td>Ali Khan</td>
-        <td>Oct 30, 2025</td>
-        <td>Broken Window Sensor</td>
-        <td>
-          <button class="approve-btn" onclick="approveClaim('C1023')">Approve</button>
-          <button class="reject-btn" onclick="rejectClaim('C1023')">Reject</button>
-        </td>
-      </tr>
-      <tr>
-        <td>#C1024</td>
-        <td>Fatima Zahra</td>
-        <td>Oct 31, 2025</td>
-        <td>Camera Not Recording</td>
-        <td>
-          <button class="approve-btn" onclick="approveClaim('C1024')">Approve</button>
-          <button class="reject-btn" onclick="rejectClaim('C1024')">Reject</button>
-        </td>
-      </tr>
-    </tbody>
+    <tbody id="claimsTable"></tbody>
   </table>
 
   <footer>
@@ -68,17 +49,7 @@
   </footer>
 </div>
 
-<script>
-// Approve claim
-function approveClaim(id) {
-  alert(`Claim ${id} has been approved.`);
-}
-
-// Reject claim
-function rejectClaim(id) {
-  alert(`Claim ${id} has been rejected.`);
-}
-</script>
+<script type="module" src="./agent_view_claims.js"></script>
 
 </body>
 </html>

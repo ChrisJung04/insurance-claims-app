@@ -3,41 +3,40 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>HomeSecure Inventory | Approve Agents</title>
+<title>Superuser Dashboard | Approve Agents</title>
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
 
 <body class="supervisor-dashboard">
-
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
       <li><a href="superDash.html">Dashboard</a></li>
-      <li><a href="#" class="active">Agent Actions</a></li>
+      <li><a href="superAgentApprove.html" class="active">Agent Actions</a></li>
       <li><a href="superProfile.html">Profile</a></li>
       <li><a href="#">Logout</a></li>
     </ul>
   </aside>
 
-  <main class="main-content">
+  <div class="main-content">
     <div class="topbar">
       <h1>Agent Approval Requests</h1>
-      <button class="view-btn" onclick="refreshTable()">Refresh</button>
+      <button class="view-btn" onclick="loadRequests()">Refresh</button>
     </div>
 
     <div class="cards">
       <div class="card">
         <h3>Pending Requests</h3>
-        <p id="pendingCount">3</p>
+        <p id="pendingCount">0</p>
       </div>
       <div class="card">
         <h3>Approved Agents</h3>
-        <p id="approvedCount">1</p>
+        <p id="approvedCount">0</p>
       </div>
       <div class="card">
         <h3>Denied Requests</h3>
-        <p id="deniedCount">1</p>
+        <p id="deniedCount">0</p>
       </div>
     </div>
 
@@ -47,8 +46,6 @@
         <tr>
           <th>Agent Name</th>
           <th>Email</th>
-          <th>Experience</th>
-          <th>Region</th>
           <th>Reason to Join</th>
           <th>Superuser Decision</th>
         </tr>
@@ -57,69 +54,124 @@
     </table>
 
     <footer>
-      © 2025 HomeSecure Inventory — All Rights Reserved
+      &copy; 2025 HomeSecure Dashboard | Superuser Panel
     </footer>
-  </main>
+  </div>
 
-  <script>
-  // Dummy data
-  const agentRequests = [
-    { name: "Ali Khan", email: "ali.khan@example.com", experience: "2 years at SecureNet", region: "Lahore", reason: "Looking to expand network", decision: "Pending" },
-    { name: "Sara Malik", email: "sara.malik@example.com", experience: "5 years in sales", region: "Karachi", reason: "Wants to represent HomeSecure in Sindh", decision: "Pending" },
-    { name: "John Smith", email: "john.smith@example.com", experience: "1 year with TechGuard", region: "Islamabad", reason: "Passionate about smart home solutions", decision: "Approved" },
-    { name: "Zoya Ahmed", email: "zoya.ahmed@example.com", experience: "3 years customer support", region: "Rawalpindi", reason: "Wants to contribute to safe homes", decision: "Rejected" },
-  ];
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+  import {
+    getFirestore,
+    collection,
+    query,
+    orderBy,
+    onSnapshot,
+    doc,
+    getDoc,
+    updateDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
-  function renderTable() {
-    const tbody = document.getElementById('approvalTable');
-    tbody.innerHTML = "";
-    agentRequests.forEach((req, index) => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${req.name}</td>
-        <td>${req.email}</td>
-        <td>${req.experience}</td>
-        <td>${req.region}</td>
-        <td>${req.reason}</td>
-        <td>
-          ${req.decision === "Pending" ? `
-            <button class="approve-btn" onclick="updateDecision(${index}, 'Approved')">Approve</button>
-            <button class="reject-btn" onclick="updateDecision(${index}, 'Rejected')">Deny</button>
-          ` : `<span style="color:${req.decision === 'Approved' ? '#22c55e' : '#ef4444'}; font-weight:600;">${req.decision}</span>`}
-        </td>
-      `;
-      tbody.appendChild(tr);
+  // 🔹 Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
+    authDomain: "house-inventory-manager-a0c6f.firebaseapp.com",
+    projectId: "house-inventory-manager-a0c6f",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const tbody = document.getElementById("approvalTable");
+  const pendingCountEl = document.getElementById("pendingCount");
+  const approvedCountEl = document.getElementById("approvedCount");
+  const deniedCountEl = document.getElementById("deniedCount");
+
+  const COL = "roleRequests";
+
+  // 🔹 Load Requests
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      alert("Please sign in as superuser.");
+      return;
+    }
+
+    const q = query(collection(db, COL), orderBy("createdAt", "desc"));
+    onSnapshot(q, async (snap) => {
+      tbody.innerHTML = "";
+      let pending = 0, approved = 0, denied = 0;
+
+      for (const docSnap of snap.docs) {
+        const r = docSnap.data();
+        if (r.requestedRole !== "agent") continue;
+
+        let name = "Unknown";
+        let email = "—";
+        try {
+          const userDoc = await getDoc(doc(db, "users", r.requesterUid));
+          if (userDoc.exists()) {
+            const u = userDoc.data();
+            name = u.name || "Unknown";
+            email = u.email || "—";
+          }
+        } catch (e) { console.warn("Could not fetch user:", e); }
+
+        const status = r.status || "pending";
+
+        // Update counters
+        if (status.toLowerCase() === "pending") pending++;
+        else if (status.toLowerCase() === "approved") approved++;
+        else if (status.toLowerCase() === "rejected") denied++;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${name}</td>
+          <td>${email}</td>
+          <td>${r.justification}</td>
+          <td>
+            ${
+              status.toLowerCase() === "pending"
+                ? `<button class="approve-btn" data-id="${docSnap.id}">Approve</button>
+                   <button class="reject-btn" data-id="${docSnap.id}">Deny</button>`
+                : `<span style="color:${status.toLowerCase()==="approved"?"green":"red"}; font-weight:600;">${status}</span>`
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      // Update cards
+      pendingCountEl.innerText = pending;
+      approvedCountEl.innerText = approved;
+      deniedCountEl.innerText = denied;
     });
-    updateStats();
-  }
+  });
 
-  function updateDecision(index, decision) {
-    agentRequests[index].decision = decision;
-    alert(`Agent ${agentRequests[index].name}'s request has been ${decision.toLowerCase()}.`);
-    renderTable();
-  }
+  // 🔹 Approve / Deny Buttons
+  tbody?.addEventListener("click", async (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLElement)) return;
+    const id = t.getAttribute("data-id");
+    if (!id) return;
 
-  function updateStats() {
-    const pending = agentRequests.filter(a => a.decision === "Pending").length;
-    const approved = agentRequests.filter(a => a.decision === "Approved").length;
-    const denied = agentRequests.filter(a => a.decision === "Rejected").length;
-    document.getElementById("pendingCount").innerText = pending;
-    document.getElementById("approvedCount").innerText = approved;
-    document.getElementById("deniedCount").innerText = denied;
-  }
+    const ref = doc(db, COL, id);
 
-  function refreshTable() {
-    alert("Table refreshed!");
-    renderTable();
-  }
+    if (t.classList.contains("approve-btn")) {
+      await updateDoc(ref, { status: "Approved", updatedAt: serverTimestamp() });
+    } else if (t.classList.contains("reject-btn")) {
+      await updateDoc(ref, { status: "Rejected", updatedAt: serverTimestamp() });
+    }
+  });
 
-  document.addEventListener("DOMContentLoaded", renderTable);
+  // 🔹 Refresh button
+  window.loadRequests = function() {
+    // Snapshot listener auto-updates, so just optional alert
+    alert("Requests refreshed!");
+  };
   </script>
-
-<script type="module">
-  import './firebaseInit.js';
-  import './superuser.js';
-</script>
-
 </body>
 </html>
+
+

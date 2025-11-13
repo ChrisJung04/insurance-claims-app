@@ -4,14 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Customer Dashboard - Upload Documents</title>
-
-<!-- Fonts & Global Styles -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 <link rel="stylesheet" href="style.css">
 
 <style>
-/* Upload-page specific styling */
 .form-container {
   background-color: white;
   padding: 2rem;
@@ -109,14 +107,6 @@ textarea {
 .upload-btn:hover {
   background-color: var(--primary-dark, #1d4ed8);
 }
-
-footer {
-  text-align: center;
-  padding: 1rem;
-  color: #64748b;
-  font-size: 0.9rem;
-  margin-top: 2rem;
-}
 </style>
 </head>
 
@@ -125,8 +115,8 @@ footer {
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
-      <li><a href="userDash.html">Dashboard</a></li>
-      <li><a href="userMessages.html" id="viewMessagesBtn">View Agent Messages</a></li>
+      <li><a href="userDash.html" >Dashboard</a></li>
+      <li><a href="userMessages.html">View Agent Messages</a></li>
       <li><a href="userViewClaim.html">View Claims</a></li>
       <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
       <li><a href="#" id="uploadClaimBtn" class="active">Upload Claim Documents</a></li>
@@ -135,13 +125,11 @@ footer {
     </ul>
   </aside>
 
-  <!-- Main Content -->
-  <div class="main-content">
-    <div class="topbar">
-      <h1>Upload Additional Documents</h1>
-      <div class="user-info">
-        Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
-      </div>
+<div class="main-content">
+  <div class="topbar">
+    <h1>Upload Additional Documents</h1>
+    <div class="user-info">
+      Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
     </div>
 
     <div class="form-container">

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!DOCTYPE html> 
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -8,23 +8,34 @@
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
+    
 <body class="agent-dashboard">
 
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
-      <li><a href="agentDash.html">Dashboard</a></li>
+      <li><a href="agentDash.html" >Dashboard</a></li>
       <li><a href="agentView.html">Assigned Claims</a></li>
       <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
       <li><a href="agentMessages.html">Messages</a></li>
-      <li><a href="agentProfile.html" class="active">Profile</a></li>
+      <li><a href="#" class="active">Profile</a></li>
       <li><a href="#">Logout</a></li>
     </ul>
   </aside>
 
-  <div class="main-content">
-    <div class="topbar">
-      <h1>HomeSecure</h1>
+<div class="main-content">
+  <div class="topbar">
+    <h1>HomeSecure</h1>
+  </div>
+
+  <div class="profile-card">
+    <h2>Edit Your Information</h2>
+    
+    <div class="profile-pic-container">
+      <img id="profilePic" src="https://via.placeholder.com/100" alt="Profile Picture">
+      <label for="picInput">Change Photo
+        <input type="file" id="picInput" style="display:none;">
+      </label>
     </div>
 
     <div class="profile-card">
@@ -82,45 +93,12 @@
     </footer>
   </div>
 
-<script>
-// Save original profile picture
-const profilePic = document.getElementById('profilePic');
-const picInput = document.getElementById('picInput');
-let originalPic = profilePic.src;
+  <footer>
+    &copy; 2025 HomeSecure Dashboard | Profile Management
+  </footer>
+</div>
 
-picInput.addEventListener('change', function(e) {
-  const file = e.target.files[0];
-  if(file) {
-    profilePic.src = URL.createObjectURL(file);
-  }
-});
-
-// Set user role as Agent and disable dropdown
-const roleSelect = document.getElementById('role');
-roleSelect.value = 'agent';
-roleSelect.disabled = true;
-
-// Cancel form
-function resetForm() {
-  document.getElementById('profileForm').reset();
-  profilePic.src = originalPic; // reset profile pic
-  alert("Changes have been canceled.");
-}
-
-// Handle form submit
-document.getElementById('profileForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  const data = {
-    role: 'agent',
-    name: document.getElementById('fullName').value,
-    email: document.getElementById('email').value,
-    phone: document.getElementById('phone').value,
-    address: document.getElementById('address').value,
-    bio: document.getElementById('bio').value
-  };
-  alert(`Profile updated successfully for ${data.role.toUpperCase()}:\n\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone}`);
-});
-</script>
+<script type="module" src="./agent_profile.js"></script>
 
 </body>
 </html>

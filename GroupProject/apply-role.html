@@ -5,6 +5,105 @@
   <title>Apply for Role - HomeSecure Inventory</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/x-icon" href="img/logo.png">
+  <style>
+    .form-section {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .form-section h2 {
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    
+    .form-section p {
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #334155;
+    }
+    
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .btn:hover {
+      background: #2563eb;
+    }
+    
+    .btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    
+    .status-message {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    
+    .status-message.success {
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+    
+    .status-message.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+    
+    .status-message.info {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+    }
+    
+    .status-message.warning {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+  </style>
 </head>
 <body>
   <nav>
@@ -16,28 +115,44 @@
     </div>
     <ul id="nav-links"></ul>
   </nav>
-
+  
   <section class="form-section">
     <h2>Apply for an Elevated Role</h2>
+    <p>Request agent or supervisor access. Your application will be reviewed by an administrator.</p>
+    
+    <div id="statusMessage" class="status-message"></div>
+    
     <form id="roleApplicationForm">
-      <label for="role">Select Role</label>
-      <select id="role" required>
-        <option value="">--Select--</option>
-        <option value="agent">Agent</option>
-        <option value="supervisor">Supervisor</option>
-      </select>
-
-      <label for="reason">Why are you applying?</label>
-      <textarea id="reason" rows="4" placeholder="Explain briefly..." required></textarea>
-
-      <button type="submit" class="btn">Submit Application</button>
+      <div class="form-group">
+        <label for="role">Select Role *</label>
+        <select id="role" required>
+          <option value="">-- Select a Role --</option>
+          <option value="agent">Agent</option>
+          <option value="supervisor">Supervisor</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="reason">Why are you applying? *</label>
+        <textarea 
+          id="reason" 
+          rows="5" 
+          placeholder="Explain your qualifications, experience, and why you want this role..." 
+          required></textarea>
+      </div>
+      
+      <button type="submit" class="btn" id="submitBtn">Submit Application</button>
     </form>
+    
+    <div style="margin-top: 20px; text-align: center;">
+      <a href="index.html" style="color: #3b82f6;">← Back to Home</a>
+    </div>
   </section>
-
+  
   <footer>
     <p>&copy; 2025 HomeSecure Inventory</p>
   </footer>
-
+  
   <!-- Load nav.js first so navbar populates -->
   <script type="module" src="nav.js"></script>
   <script type="module" src="apply-role.js"></script>

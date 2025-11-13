@@ -1,164 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Superuser Profile | HomeSecure</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" type="image/x-icon" href="img/logo.png" />
-
-  <style>
-    /* ===== PROFILE PAGE STYLES (ADDITIVE TO style.css) ===== */
-
-    .profile-card {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 2.5rem 3rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      max-width: 700px;
-      margin: 2rem auto;
-      animation: fadeInUp 0.6s ease;
-    }
-
-    .profile-card h2 {
-      color: #0077b6;
-      margin-bottom: 1.5rem;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .profile-pic-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 1.5rem;
-    }
-
-    .profile-pic-container img {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 0.7rem;
-      border: 3px solid #00b4d8;
-      transition: transform 0.2s ease;
-    }
-
-    .profile-pic-container img:hover {
-      transform: scale(1.05);
-    }
-
-    .profile-pic-container input[type="file"] {
-      font-size: 0.9rem;
-      color: #555;
-      cursor: pointer;
-    }
-
-    form {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-    }
-
-    label {
-      font-weight: 600;
-      color: #334155;
-      display: block;
-      margin-bottom: 0.3rem;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.9rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #00b4d8;
-      box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.2);
-    }
-
-    .button-group {
-      display: flex;
-      justify-content: flex-end;
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .save-btn {
-      background-color: #00b4d8;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 0.8rem 1.4rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .save-btn:hover {
-      background-color: #0077b6;
-    }
-
-    .cancel-btn {
-      background-color: #e2e8f0;
-      color: #334155;
-      border: none;
-      border-radius: 8px;
-      padding: 0.8rem 1.4rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .cancel-btn:hover {
-      background-color: #cbd5e1;
-    }
-
-    footer {
-      text-align: center;
-      padding: 1rem;
-      color: #64748b;
-      font-size: 0.9rem;
-      margin-top: 3rem;
-    }
-
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 700px) {
-      .profile-card {
-        margin: 1rem;
-        padding: 1.5rem;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Superuser Profile | HomeSecure</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
 
-<body class="supervisor-dashboard">
-  
-  <!-- Sidebar (shared with dashboard) -->
-  <aside class="sidebar">
-    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
-    <ul class="nav-links">
-      <li><a href="superDash.html">Dashboard</a></li>
-      <li><a href="superAgentApprove.html">Agent Actions</a></li>
-      <li><a href="#" class="active">Profile</a></li>
-      <li><a href="#">Logout</a></li>
-    </ul>
-  </aside>
+<div class="sidebar">
+  <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+  <ul class="nav-links">
+    <li><a href="superDash.html">Dashboard</a></li>
+    <li><a href="superAgentApprove.html">Agent Actions</a></li>
+    <li><a href="#" class="active">Profile</a></li>
+    <li><a href="#">Logout</a></li>
+  </ul>
+</div>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <div class="topbar">
-      <h1>Superuser Profile</h1>
-      <div class="user-info">Manage your account</div>
+<div class="main-content">
+  <div class="topbar">
+    <h1>Superuser Profile</h1>
+  </div>
+
+  <div class="profile-card">
+    <h2>Edit Your Information</h2>
+
+    <div class="profile-pic-container">
+      <img id="profilePic" src="https://via.placeholder.com/100" alt="Profile Picture">
+      <label for="profilePicInput">Change Photo</label>
+      <input type="file" id="profilePicInput" accept="image/*">
     </div>
 
     <!-- Profile Card -->
@@ -170,43 +41,121 @@
         <input type="file" id="profilePicInput" accept="image/*" />
       </div>
 
-      <form id="profileForm">
-        <div>
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" name="fullName" value="Superuser Admin" required />
-        </div>
+      <div class="button-group">
+        <button type="button" class="cancel-btn" onclick="resetForm()">Cancel</button>
+        <button type="submit" class="save-btn">Save Changes</button>
+      </div>
 
-        <div>
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email" value="superuser@example.com" required />
-        </div>
+      <p id="saveStatus"></p>
+    </form>
+  </div>
 
-        <div>
-          <label for="phone">Phone Number</label>
-          <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567" required />
-        </div>
+  <footer>
+    &copy; 2025 HomeSecure | Superuser Profile
+  </footer>
+</div>
 
-        <div>
-          <label for="bio">About You</label>
-          <textarea id="bio" name="bio" rows="3">Superuser with full system access.</textarea>
-        </div>
+<script>
+// Profile Picture Preview
+document.getElementById('profilePicInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if(file){
+    const reader = new FileReader();
+    reader.onload = function(event){
+      document.getElementById('profilePic').src = event.target.result;
+    }
+    reader.readAsDataURL(file);
+  }
+});
 
-        <div class="button-group">
-          <button type="button" class="cancel-btn" onclick="resetForm()">Cancel</button>
-          <button type="submit" class="save-btn">Save Changes</button>
-        </div>
-      </form>
-    </div>
-
-    <footer>
-      © 2025 HomeSecure — Superuser Profile
-    </footer>
-  </main>
+// Reset form
+function resetForm() {
+  document.getElementById('profileForm').reset();
+  document.getElementById('profilePic').src = 'https://via.placeholder.com/100';
+  document.getElementById('saveStatus').textContent = '';
+}
+</script>
 
 <script type="module">
-  import './firebaseInit.js';
-  import './superuser.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+// Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
+  authDomain: "house-inventory-manager-a0c6f.firebaseapp.com",
+  projectId: "house-inventory-manager-a0c6f",
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Form Elements
+const form = document.getElementById("profileForm");
+const fullNameEl = document.getElementById("fullName");
+const emailEl = document.getElementById("email");
+const phoneEl = document.getElementById("phone");
+const bioEl = document.getElementById("bio");
+const saveStatus = document.getElementById("saveStatus");
+
+// Load user data
+async function loadUserData(uid) {
+  const ref = doc(db, "users", uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const data = snap.data();
+  if (data.name) fullNameEl.value = data.name;
+  if (data.email) emailEl.value = data.email;
+  if (data.phone) phoneEl.value = data.phone;
+  if (data.bio) bioEl.value = data.bio;
+}
+
+// Save user data
+async function saveUserData(uid) {
+  const ref = doc(db, "users", uid);
+  const payload = {
+    name: fullNameEl.value.trim(),
+    email: emailEl.value.trim(),
+    phone: phoneEl.value.trim(),
+    bio: bioEl.value.trim(),
+    updatedAt: serverTimestamp(),
+  };
+  await setDoc(ref, payload, { merge: true });
+}
+
+// Auth listener
+onAuthStateChanged(auth, async (user) => {
+  if (!user) return;
+  fullNameEl.value = user.displayName || "";
+  emailEl.value = user.email || "";
+  await loadUserData(user.uid);
+});
+
+// Form submission
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const user = auth.currentUser;
+  if (!user) {
+    saveStatus.textContent = "You must be signed in to save changes.";
+    saveStatus.style.color = "red";
+    return;
+  }
+  try {
+    await saveUserData(user.uid);
+    saveStatus.textContent = "Profile updated successfully!";
+    saveStatus.style.color = "green";
+  } catch (err) {
+    console.error(err);
+    saveStatus.textContent = "Failed to save profile. Check console for details.";
+    saveStatus.style.color = "red";
+  }
+});
 </script>
 
 </body>
 </html>
+
+

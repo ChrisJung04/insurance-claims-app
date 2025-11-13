@@ -33,6 +33,7 @@
 </style>
 
 </head>
+  
 <body class="agent-dashboard">
 
   <!-- Sidebar -->
@@ -42,33 +43,39 @@
       <li><a href="agentDash.html">Dashboard</a></li>
       <li><a href="agentView.html">Assigned Claims</a></li>
       <li><a href="agentCompleteClaims.html">Submitted Evidence</a></li>
-      <li><a href="agentMessages.html" class="active">Messages</a></li>
+      <li><a href="#" class="active">Messages</a></li>
       <li><a href="agentProfile.html">Profile</a></li>
       <li><a href="#">Logout</a></li>
     </ul>
   </aside>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <div class="topbar">
-      <h1>Messages</h1>
-      <span style="font-weight:500; color:#475569;">Agent Panel</span>
+<main class="main-content">
+  <div class="topbar">
+    <h1>Messages</h1>
+    <span style="font-weight:500; color:#475569;">Agent Panel</span>
+  </div>
+
+  <div class="chat-container">
+    <div class="customer-list" id="customerList">
+      <div class="customer-card active" data-id="CUST001" data-name="John Doe">
+        <h4>John Doe</h4>
+        <p>ID: CUST001</p>
+      </div>
+      <div class="customer-card" data-id="CUST002" data-name="Sarah Ali">
+        <h4>Sarah Ali</h4>
+        <p>ID: CUST002</p>
+      </div>
+      <div class="customer-card" data-id="CUST003" data-name="David Khan">
+        <h4>David Khan</h4>
+        <p>ID: CUST003</p>
+      </div>
     </div>
 
-    <div class="chat-container">
-      <!-- Customer List -->
-      <div class="customer-list" id="customerList">
-        <div class="customer-card active" data-id="CUST001" data-name="John Doe">
-          <h4>John Doe</h4>
-          <p>ID: CUST001</p>
-        </div>
-        <div class="customer-card" data-id="CUST002" data-name="Sarah Ali">
-          <h4>Sarah Ali</h4>
-          <p>ID: CUST002</p>
-        </div>
-        <div class="customer-card" data-id="CUST003" data-name="David Khan">
-          <h4>David Khan</h4>
-          <p>ID: CUST003</p>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div>
+          <h2 id="chatCustomerName">John Doe</h2>
+          <span id="chatCustomerId">Customer ID: CUST001</span>
         </div>
       </div>
 
@@ -96,69 +103,7 @@
     <footer>© 2025 Agent Dashboard. All rights reserved.</footer>
   </main>
 
-<script>
-const customerCards = document.querySelectorAll('.customer-card');
-const chatCustomerName = document.getElementById('chatCustomerName');
-const chatCustomerId = document.getElementById('chatCustomerId');
-const messageList = document.getElementById('messageList');
-const messageInput = document.getElementById('messageInput');
-const messageForm = document.getElementById('messageForm');
-
-let activeCustomer = { id: 'CUST001', name: 'John Doe' };
-let chatHistory = {};
-
-// Switch between customers
-customerCards.forEach(card => {
-  card.addEventListener('click', () => {
-    customerCards.forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-    activeCustomer.id = card.dataset.id;
-    activeCustomer.name = card.dataset.name;
-    chatCustomerName.textContent = activeCustomer.name;
-    chatCustomerId.textContent = `Customer ID: ${activeCustomer.id}`;
-    loadChat();
-  });
-});
-
-// Send a message
-messageForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const message = messageInput.value.trim();
-  if (!message) return;
-
-  addMessage('agent', message);
-
-  // Simulate reply
-  setTimeout(() => {
-    addMessage('customer', `${activeCustomer.name} replied to your message.`);
-  }, 1000);
-
-  messageInput.value = '';
-});
-
-// Load previous messages
-function loadChat() {
-  messageList.innerHTML = '';
-  const messages = chatHistory[activeCustomer.id] || [];
-  messages.forEach(msg => {
-    addMessage(msg.sender, msg.text, false);
-  });
-}
-
-// Add message to UI and store it
-function addMessage(sender, text, save = true) {
-  const msg = document.createElement('div');
-  msg.classList.add('message', sender);
-  msg.textContent = text;
-  messageList.appendChild(msg);
-  messageList.scrollTop = messageList.scrollHeight;
-
-  if (save) {
-    if (!chatHistory[activeCustomer.id]) chatHistory[activeCustomer.id] = [];
-    chatHistory[activeCustomer.id].push({ sender, text });
-  }
-}
-</script>
+<script type="module" src="./agent_messages.js"></script>
 
 </body>
 </html>

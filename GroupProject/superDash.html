@@ -9,7 +9,6 @@
 </head>
   
 <body class="supervisor-dashboard">
-
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
@@ -19,18 +18,17 @@
       <li><a href="#">Logout</a></li>
     </ul>
   </aside>
-
   <main class="main-content">
     <div class="topbar">
-      <h1>Welcome, Supervisor Bisma!</h1>
+      <h1>Welcome, <span id="supervisorName">Supervisor</span>!</h1>
       <div class="user-info">Supervisor Dashboard</div>
     </div>
-
+    
     <!-- Summary Cards -->
     <div class="cards">
       <div class="card">
         <h3>Total Claims</h3>
-        <p><strong>25</strong> claims in the system</p>
+        <p><strong id="totalClaims">0</strong> claims in the system</p>
       </div>
       <div class="card">
         <h3>Pending Agent Actions</h3>
@@ -41,11 +39,11 @@
         <p><strong>15</strong> actions completed</p>
       </div>
       <div class="card">
-        <h3>Claims Assigned</h3>
-        <p><strong>18</strong> claims currently assigned</p>
+        <h3>Active Agents</h3>
+        <p><strong id="activeAgents">0</strong> agents available</p>
       </div>
     </div>
-
+    
     <!-- Agent Oversight Table -->
     <h2 class="section-title">Agent Oversight</h2>
     <table>
@@ -74,8 +72,8 @@
         </tr>
       </tbody>
     </table>
-
-    <h2 class="section-title">Assign or Approve Claims</h2>
+    
+    <h2 class="section-title">Unassigned Claims</h2>
     <table id="assignTable">
       <thead>
         <tr>
@@ -83,35 +81,158 @@
           <th>Customer</th>
           <th>Item</th>
           <th>Status</th>
-          <th>Assign to Agent</th>
+          <th>Action</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="unassignedClaimsBody">
+        <!-- Claims will be loaded dynamically -->
         <tr>
-          <td>205</td>
-          <td>Sara Khan</td>
-          <td>Camera</td>
-          <td>Submitted</td>
-          <td><button class="assign-btn">Assign</button></td>
+          <td colspan="5" style="text-align: center; color: #64748b;">Loading claims...</td>
         </tr>
       </tbody>
     </table>
-
+    
     <footer>
       © 2025 HomeSecure Inventory — All Rights Reserved
     </footer>
   </main>
-
+  
+  <!-- Existing Scripts -->
   <script type="module" src="assign.js"></script>
-<script type="module" src="./SuperUser.js"></script>
-
-
+  <script type="module" src="./SuperUser.js"></script>
+  
+  <!-- New Script for Auto-Assignment and Dynamic Name -->
   <script type="module">
-  import './firebaseInit.js';
-  import './dashboard.js';
-</script>
+    import './firebaseInit.js';
+    import { auth, db } from './firebaseInit.js';
+    import { onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js';
+    import { doc, getDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js';
+    import { assignClaimAutomatically, getWorkloadStatistics } from './claimAssignment.js';
 
+    // Load supervisor name
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          const userDoc = await getDoc(doc(db, 'users', user.uid));
+          
+          if (userDoc.exists()) {
+            const userData = userDoc.data();
+            const displayName = userData.name || userData.displayName || user.email.split('@')[0];
+            document.getElementById('supervisorName').textContent = `Supervisor ${displayName}`;
+          } else {
+            document.getElementById('supervisorName').textContent = `Supervisor ${user.email.split('@')[0]}`;
+          }
+        } catch (error) {
+          console.error('Error fetching user data:', error);
+        }
+      } else {
+        window.location.href = 'login.html';
+      }
+    });
+
+    // Load unassigned claims
+    async function loadUnassignedClaims() {
+      try {
+        const claimsQuery = query(
+          collection(db, 'claims'),
+          where('status', '==', 'submitted')
+        );
+        
+        const claimsSnapshot = await getDocs(claimsQuery);
+        const tbody = document.getElementById('unassignedClaimsBody');
+        
+        if (claimsSnapshot.empty) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #64748b;">No unassigned claims</td></tr>';
+          return;
+        }
+        
+        tbody.innerHTML = '';
+        
+        claimsSnapshot.forEach((claimDoc) => {
+          const claim = claimDoc.data();
+          const row = document.createElement('tr');
+          
+          row.innerHTML = `
+            <td>${claimDoc.id}</td>
+            <td>${claim.customerName || 'N/A'}</td>
+            <td>${claim.itemName || claim.item || 'N/A'}</td>
+            <td>${claim.status}</td>
+            <td>
+              <button class="assign-btn" data-claim-id="${claimDoc.id}">Auto-Assign</button>
+            </td>
+          `;
+          
+          tbody.appendChild(row);
+        });
+        
+        // Add event listeners to assign buttons
+        document.querySelectorAll('.assign-btn').forEach(button => {
+          button.addEventListener('click', handleAutoAssign);
+        });
+        
+        // Update total claims count
+        document.getElementById('totalClaims').textContent = claimsSnapshot.size;
+        
+      } catch (error) {
+        console.error('Error loading claims:', error);
+        document.getElementById('unassignedClaimsBody').innerHTML = 
+          '<tr><td colspan="5" style="text-align: center; color: #ef4444;">Error loading claims</td></tr>';
+      }
+    }
+
+    // Handle auto-assign button click
+    async function handleAutoAssign(e) {
+      const button = e.target;
+      const claimId = button.dataset.claimId;
+      
+      // Show loading state
+      button.textContent = 'Assigning...';
+      button.disabled = true;
+      button.style.opacity = '0.6';
+      
+      try {
+        const result = await assignClaimAutomatically(claimId);
+        
+        if (result.success) {
+          alert(`✅ ${result.message}`);
+          // Reload the claims table
+          await loadUnassignedClaims();
+          await loadWorkloadStats();
+        } else {
+          alert(`❌ Error: ${result.error}`);
+          button.textContent = 'Auto-Assign';
+          button.disabled = false;
+          button.style.opacity = '1';
+        }
+      } catch (error) {
+        console.error('Assignment error:', error);
+        alert('❌ Failed to assign claim. Please try again.');
+        button.textContent = 'Auto-Assign';
+        button.disabled = false;
+        button.style.opacity = '1';
+      }
+    }
+
+    // Load agent workload statistics
+    async function loadWorkloadStats() {
+      try {
+        const stats = await getWorkloadStatistics();
+        
+        if (stats) {
+          document.getElementById('activeAgents').textContent = stats.totalAgents;
+          console.log('Workload Statistics:', stats);
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+
+    // Load data on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      loadUnassignedClaims();
+      loadWorkloadStats();
+    });
+  </script>
   
 </body>
 </html>
-

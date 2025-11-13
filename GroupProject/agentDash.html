@@ -24,11 +24,11 @@
 
   <main class="main-content">
     <div class="topbar">
-      <h1>Welcome, Agent Bisma!</h1>
+    
+      <h1 id="welcomeTitle">Welcome, Agent!</h1>
       <div class="user-info">Agent Dashboard</div>
     </div>
 
-   
     <div class="cards">
       <div class="card">
         <h3>Assigned Claims</h3>
@@ -44,7 +44,7 @@
       </div>
     </div>
 
-    <!-- Claim Table -->
+  
     <h2 class="section-title">Claim Review</h2>
     <table>
       <thead>
@@ -56,32 +56,10 @@
           <th>Actions</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td>201</td>
-          <td>Emily Johnson</td>
-          <td>Smartphone</td>
-          <td>Submitted</td>
-          <td>
-            <button class="review-btn">Review</button>
-            <button class="approve-btn">Approve</button>
-            <button class="reject-btn">Reject</button>
-            <button class="status-btn">Update Status</button>
-          </td>
-        </tr>
-        <tr>
-          <td>202</td>
-          <td>Michael Lee</td>
-          <td>Tablet</td>
-          <td>Under Review</td>
-          <td>
-            <button class="review-btn">Review</button>
-            <button class="approve-btn">Approve</button>
-            <button class="reject-btn">Reject</button>
-            <button class="status-btn">Update Status</button>
-          </td>
-        </tr>
-      </tbody>
+
+   
+      <tbody id="claimsBody"></tbody>
+
     </table>
 
     <footer>
@@ -89,5 +67,7 @@
     </footer>
   </main>
 
+
+  <script type="module" src="./agent_dash_test.js"></script>
 </body>
 </html>
