@@ -4,19 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Superuser Profile | HomeSecure</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
 
-<div class="sidebar">
-  <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
-  <ul class="nav-links">
-    <li><a href="superDash.html">Dashboard</a></li>
-    <li><a href="superAgentApprove.html">Agent Actions</a></li>
-    <li><a href="#" class="active">Profile</a></li>
-    <li><a href="#">Logout</a></li>
-  </ul>
-</div>
+<body class="supervisor-dashboard">
+  <aside class="sidebar">
+    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+    <ul class="nav-links">
+      <li><a href="superDash.html" >Dashboard</a></li>
+      <li><a href="superAgentApprove.html">Approve Potential Agents</a></li>
+      <li><a href="#" class="active">Profile</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </aside>
 
 <div class="main-content">
   <div class="topbar">
@@ -31,24 +33,45 @@
       <label for="profilePicInput">Change Photo</label>
       <input type="file" id="profilePicInput" accept="image/*">
     </div>
+<form id="profileForm">
+        <div>
+          <label for="role">Role</label>
+          <select id="role" name="role">
+            <option value="agent">Agent</option>
+          </select>
+        </div>
 
-    <!-- Profile Card -->
-    <div class="profile-card">
-      <h2>Edit Your Information</h2>
+        <div>
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" value="Alex Smith" required>
+        </div>
 
-      <div class="profile-pic-container">
-        <img id="profilePic" src="img/default-profile.png" alt="Profile Picture" />
-        <input type="file" id="profilePicInput" accept="image/*" />
-      </div>
+        <div>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" value="agent@example.com" required>
+        </div>
 
-      <div class="button-group">
-        <button type="button" class="cancel-btn" onclick="resetForm()">Cancel</button>
-        <button type="submit" class="save-btn">Save Changes</button>
-      </div>
+        <div>
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" value="+1 (987) 654-3210" required>
+        </div>
 
-      <p id="saveStatus"></p>
-    </form>
-  </div>
+        <div>
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="2">456 Agent Street, Oxford, MS</textarea>
+        </div>
+
+        <div>
+          <label for="bio">About You</label>
+          <textarea id="bio" name="bio" rows="3" placeholder="Write a short bio about yourself...">Experienced agent at HomeSecure.</textarea>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="cancel-btn" onclick="resetForm()">Cancel</button>
+          <button type="submit" class="save-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
 
   <footer>
     &copy; 2025 HomeSecure | Superuser Profile
