@@ -15,7 +15,7 @@
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
-      <li><a href="userDash.html" >Dashboard</a></li>
+      <li><a href="userDash.html">Dashboard</a></li>
       <li><a href="userMessages.html">View Agent Messages</a></li>
       <li><a href="#" class="active">View Claims</a></li>
       <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
@@ -25,13 +25,17 @@
     </ul>
   </aside>
 
-<div class="main-content">
-  <div class="topbar">
-    <h1>Submitted Claims</h1>
-    <div class="user-info">
-      Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <div class="topbar">
+      <h1>Submitted Claims</h1>
+      <div class="user-info">
+        Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+      </div>
     </div>
 
+    <!-- Table Section -->
     <div class="table-wrapper">
       <table>
         <thead>
@@ -98,10 +102,12 @@
       </table>
     </div>
 
+    <!-- Footer -->
     <footer>
       © 2025 Claim Portal. All rights reserved.
     </footer>
-  </div>
+
+  </div> <!-- end of main-content -->
 
   <script>
     function viewDetails(claimId) {
