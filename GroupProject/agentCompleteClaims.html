@@ -10,6 +10,7 @@
   
 <body class="agent-dashboard">
 
+  <!-- Sidebar -->
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
@@ -22,68 +23,69 @@
     </ul>
   </aside>
 
-<div class="main-content">
-  <div class="topbar">
-    <h1>HomeSecure</h1>
-    <p>Agent Panel</p>
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="topbar">
+      <h1>HomeSecure</h1>
+      <p>Agent Panel</p>
+    </div>
+
+    <h2 class="section-title">All Completed Claims</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim ID</th>
+            <th>Customer Name</th>
+            <th>Claim Type</th>
+            <th>Date Submitted</th>
+            <th>Status</th>
+            <th>Images</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CLM-1024</td>
+            <td>Sarah Khan</td>
+            <td>Property Damage</td>
+            <td>2025-10-20</td>
+            <td><button class="approve-btn" disabled>Approved</button></td>
+            <td><a href="uploads/damage1.jpg" target="_blank" class="review-btn">View</a></td>
+            <td><button class="status-btn" onclick="viewClaimDetails('CLM-1024')">View Details</button></td>
+          </tr>
+          <tr>
+            <td>CLM-1057</td>
+            <td>John Doe</td>
+            <td>Water Leakage</td>
+            <td>2025-10-18</td>
+            <td><button class="reject-btn" disabled>Rejected</button></td>
+            <td><a href="uploads/leakage1.jpg" target="_blank" class="review-btn">View</a></td>
+            <td><button class="status-btn" onclick="viewClaimDetails('CLM-1057')">View Details</button></td>
+          </tr>
+          <tr>
+            <td>CLM-1089</td>
+            <td>Maria Ali</td>
+            <td>Fire Damage</td>
+            <td>2025-09-30</td>
+            <td><button class="approve-btn" disabled>Approved</button></td>
+            <td><a href="uploads/fire1.jpg" target="_blank" class="review-btn">View</a></td>
+            <td><button class="status-btn" onclick="viewClaimDetails('CLM-1089')">View Details</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      &copy; 2025 HomeSecure | All Rights Reserved
+    </footer>
   </div>
-
-  <h2 class="section-title">All Completed Claims</h2>
-
-  <table>
-    <thead>
-      <tr>
-        <th>Claim ID</th>
-        <th>Customer Name</th>
-        <th>Claim Type</th>
-        <th>Date Submitted</th>
-        <th>Status</th>
-        <th>Images</th>
-        <th>Details</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>CLM-1024</td>
-        <td>Sarah Khan</td>
-        <td>Property Damage</td>
-        <td>2025-10-20</td>
-        <td><button class="approve-btn" disabled>Approved</button></td>
-        <td><a href="uploads/damage1.jpg" target="_blank" class="review-btn">View</a></td>
-        <td><button class="status-btn" onclick="viewClaimDetails('CLM-1024')">View Details</button></td>
-      </tr>
-
-      <tr>
-        <td>CLM-1057</td>
-        <td>John Doe</td>
-        <td>Water Leakage</td>
-        <td>2025-10-18</td>
-        <td><button class="reject-btn" disabled>Rejected</button></td>
-        <td><a href="uploads/leakage1.jpg" target="_blank" class="review-btn">View</a></td>
-        <td><button class="status-btn" onclick="viewClaimDetails('CLM-1057')">View Details</button></td>
-      </tr>
-
-      <tr>
-        <td>CLM-1089</td>
-        <td>Maria Ali</td>
-        <td>Fire Damage</td>
-        <td>2025-09-30</td>
-        <td><button class="approve-btn" disabled>Approved</button></td>
-        <td><a href="uploads/fire1.jpg" target="_blank" class="review-btn">View</a></td>
-        <td><button class="status-btn" onclick="viewClaimDetails('CLM-1089')">View Details</button></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <footer>
-    &copy; 2025 HomeSecure | All Rights Reserved
-  </footer>
-</div>
 
 <script>
 function viewClaimDetails(id) {
   alert("Viewing detailed info for Claim ID: " + id);
-  // Replace with modal popup in the future
+  // Future: replace with modal popup
 }
 </script>
 

@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="style.css" />
 <link rel="icon" type="image/x-icon" href="img/logo.png">
 </head>
-<body class="supervisor-dashboard">
 
 <div class="sidebar">
   <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
@@ -33,25 +32,13 @@
       <input type="file" id="profilePicInput" accept="image/*">
     </div>
 
-    <form id="profileForm">
-      <div>
-        <label for="fullName">Full Name</label>
-        <input type="text" id="fullName" name="fullName" value="Superuser Admin" required>
-      </div>
+    <!-- Profile Card -->
+    <div class="profile-card">
+      <h2>Edit Your Information</h2>
 
-      <div>
-        <label for="email">Email Address</label>
-        <input type="email" id="email" name="email" value="superuser@example.com" required>
-      </div>
-
-      <div>
-        <label for="phone">Phone Number</label>
-        <input type="tel" id="phone" name="phone" value="+1 (555) 123-4567" required>
-      </div>
-
-      <div>
-        <label for="bio">About You</label>
-        <textarea id="bio" name="bio" rows="3">Superuser with full system access.</textarea>
+      <div class="profile-pic-container">
+        <img id="profilePic" src="img/default-profile.png" alt="Profile Picture" />
+        <input type="file" id="profilePicInput" accept="image/*" />
       </div>
 
       <div class="button-group">

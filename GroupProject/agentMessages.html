@@ -7,16 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
-  
-<style>
-.chat-container { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 2rem; display: flex; gap: 2rem; }
 
+<style>
+/* ---------- CHAT SPECIFIC STYLES (message colors, chat layout) ---------- */
+.chat-container { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 2rem; display: flex; gap: 2rem; }
 .customer-list { width: 250px; border-right: 1px solid #e2e8f0; overflow-y: auto; }
 .customer-card { padding: 0.8rem; border-radius: 8px; margin-bottom: 0.5rem; background-color: #f1f5f9; cursor: pointer; transition: all 0.3s ease; }
 .customer-card:hover, .customer-card.active { background-color: #38bdf8; color: white; }
 .customer-card h4 { font-size: 1rem; margin-bottom: 0.2rem; }
 .customer-card p { font-size: 0.8rem; opacity: 0.8; }
-
 .chat-window { flex-grow: 1; display: flex; flex-direction: column; }
 .chat-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #e2e8f0; }
 .chat-header h2 { font-size: 1.2rem; color: #0f172a; }
@@ -31,12 +30,13 @@
 .message-form textarea { flex-grow: 1; padding: 0.8rem; border: 1px solid #cbd5e1; border-radius: 8px; resize: none; height: 60px; font-size: 0.9rem; }
 .message-form button { padding: 0.6rem 1.2rem; border: none; border-radius: 8px; background-color: #3b82f6; color: white; cursor: pointer; transition: background-color 0.3s ease; font-weight: 500; }
 .message-form button:hover { background-color: #1d4ed8; }
-
 </style>
+
 </head>
   
 <body class="agent-dashboard">
 
+  <!-- Sidebar -->
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
@@ -79,20 +79,29 @@
         </div>
       </div>
 
-      <div class="message-list" id="messageList">
-        <div class="message customer">Hi Agent, I need help with my booking.</div>
-        <div class="message agent">Sure, could you share your booking reference number?</div>
+      <!-- Chat Window -->
+      <div class="chat-window">
+        <div class="chat-header">
+          <div>
+            <h2 id="chatCustomerName">John Doe</h2>
+            <span id="chatCustomerId">Customer ID: CUST001</span>
+          </div>
+        </div>
+
+        <div class="message-list" id="messageList">
+          <div class="message customer">Hi Agent, I need help with my booking.</div>
+          <div class="message agent">Sure, could you share your booking reference number?</div>
+        </div>
+
+        <form class="message-form" id="messageForm">
+          <textarea id="messageInput" placeholder="Type your message..."></textarea>
+          <button type="submit">Send</button>
+        </form>
       </div>
-
-      <form class="message-form" id="messageForm">
-        <textarea id="messageInput" placeholder="Type your message..."></textarea>
-        <button type="submit">Send</button>
-      </form>
     </div>
-  </div>
 
-  <footer>© 2025 Agent Dashboard. All rights reserved.</footer>
-</main>
+    <footer>© 2025 Agent Dashboard. All rights reserved.</footer>
+  </main>
 
 <script type="module" src="./agent_messages.js"></script>
 

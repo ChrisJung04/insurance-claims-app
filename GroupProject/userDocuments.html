@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Customer Dashboard - Upload Documents</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
-  
+<link rel="stylesheet" href="style.css">
+
 <style>
 .form-container {
   background-color: white;
@@ -110,7 +111,7 @@ textarea {
 </head>
 
 <body class="dashboard-page">
-
+  <!-- Sidebar (uses style.css) -->
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
@@ -130,84 +131,76 @@ textarea {
     <div class="user-info">
       Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
     </div>
-  </div>
 
-  <div class="form-container">
-    <h2>Requested by Agent for Claim #CLM1003</h2>
-    <div class="drop-zone" id="dropZone">
-      <p>Drag & drop files here or click to select files</p>
-      <input type="file" id="fileInput" multiple style="display:none;">
+    <div class="form-container">
+      <h2>Requested by Agent for Claim #CLM1003</h2>
+
+      <div class="drop-zone" id="dropZone">
+        <p>Drag & drop files here or click to select files</p>
+        <input type="file" id="fileInput" multiple style="display:none;">
+      </div>
+
+      <div class="file-list" id="fileList"></div>
+
+      <textarea id="notes" rows="4" placeholder="Add any additional notes or context for the agent..."></textarea>
+
+      <button class="upload-btn" id="uploadBtn">Upload Documents</button>
     </div>
-    <div class="file-list" id="fileList"></div>
 
-    <textarea id="notes" rows="4" placeholder="Add any additional notes or context for the agent..."></textarea>
-    <button class="upload-btn" id="uploadBtn">Upload Documents</button>
+    <footer>© 2025 Claim Portal. All rights reserved.</footer>
   </div>
 
-  <footer>
-    © 2025 Claim Portal. All rights reserved.
-  </footer>
-</div>
+  <script>
+  const dropZone = document.getElementById('dropZone');
+  const fileInput = document.getElementById('fileInput');
+  const fileList = document.getElementById('fileList');
+  let filesArray = [];
 
-<script>
-const dropZone = document.getElementById('dropZone');
-const fileInput = document.getElementById('fileInput');
-const fileList = document.getElementById('fileList');
-let filesArray = [];
-
-// Open file dialog
-dropZone.addEventListener('click', () => fileInput.click());
-
-// Handle file selection
-fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
-
-// Drag & drop events
-dropZone.addEventListener('dragover', (e) => {
-  e.preventDefault();
-  dropZone.classList.add('dragover');
-});
-dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
-dropZone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropZone.classList.remove('dragover');
-  handleFiles(e.dataTransfer.files);
-});
-
-function handleFiles(selectedFiles) {
-  for(let file of selectedFiles) {
-    filesArray.push(file);
-  }
-  renderFileList();
-}
-
-function renderFileList() {
-  fileList.innerHTML = '';
-  filesArray.forEach((file, index) => {
-    const div = document.createElement('div');
-    div.className = 'file-item';
-    div.innerHTML = `<span>${file.name}</span><button class="remove-btn" onclick="removeFile(${index})">Remove</button>`;
-    fileList.appendChild(div);
+  dropZone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
   });
-}
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    handleFiles(e.dataTransfer.files);
+  });
 
-function removeFile(index) {
-  filesArray.splice(index, 1);
-  renderFileList();
-}
-
-// Simulate upload
-document.getElementById('uploadBtn').addEventListener('click', () => {
-  if(filesArray.length === 0) {
-    alert('Please select at least one file to upload.');
-    return;
+  function handleFiles(selectedFiles) {
+    for (let file of selectedFiles) filesArray.push(file);
+    renderFileList();
   }
-  const notes = document.getElementById('notes').value;
-  alert(`${filesArray.length} file(s) uploaded successfully!\nNotes: ${notes}`);
-  filesArray = [];
-  renderFileList();
-  document.getElementById('notes').value = '';
-});
-</script>
 
+  function renderFileList() {
+    fileList.innerHTML = '';
+    filesArray.forEach((file, index) => {
+      const div = document.createElement('div');
+      div.className = 'file-item';
+      div.innerHTML = `<span>${file.name}</span>
+      <button class="remove-btn" onclick="removeFile(${index})">Remove</button>`;
+      fileList.appendChild(div);
+    });
+  }
+
+  function removeFile(index) {
+    filesArray.splice(index, 1);
+    renderFileList();
+  }
+
+  document.getElementById('uploadBtn').addEventListener('click', () => {
+    if (filesArray.length === 0) {
+      alert('Please select at least one file to upload.');
+      return;
+    }
+    const notes = document.getElementById('notes').value;
+    alert(`${filesArray.length} file(s) uploaded successfully!\\nNotes: ${notes}`);
+    filesArray = [];
+    renderFileList();
+    document.getElementById('notes').value = '';
+  });
+  </script>
 </body>
 </html>

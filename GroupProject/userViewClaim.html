@@ -11,6 +11,7 @@
 
 <body class="dashboard-page">
 
+  <!-- Sidebar -->
   <aside class="sidebar">
     <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
     <ul class="nav-links">
@@ -30,83 +31,82 @@
     <div class="user-info">
       Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
     </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Claim ID</th>
+            <th>Item</th>
+            <th>Category</th>
+            <th>Amount ($)</th>
+            <th>Date Submitted</th>
+            <th>Status Tracker</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody id="claimsTable">
+          <tr>
+            <td>#CLM1001</td>
+            <td>MacBook Pro</td>
+            <td>Electronics</td>
+            <td>1200</td>
+            <td>2025-11-03</td>
+            <td>
+              <div class="status-tracker">
+                <div class="tracker-step done" title="Claim Received"></div>
+                <div class="tracker-step active" title="Viewing"></div>
+                <div class="tracker-step" title="Accepted/Rejected"></div>
+              </div>
+              <div class="tracker-label active">Viewing</div>
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>#CLM1002</td>
+            <td>Refrigerator</td>
+            <td>Appliances</td>
+            <td>800</td>
+            <td>2025-10-29</td>
+            <td>
+              <div class="status-tracker">
+                <div class="tracker-step done" title="Claim Received"></div>
+                <div class="tracker-step done" title="Viewing"></div>
+                <div class="tracker-step done" title="Accepted"></div>
+              </div>
+              <div class="tracker-label done">Accepted</div>
+            </td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>#CLM1003</td>
+            <td>TV 55"</td>
+            <td>Electronics</td>
+            <td>950</td>
+            <td>2025-10-22</td>
+            <td>
+              <div class="status-tracker">
+                <div class="tracker-step done" title="Claim Received"></div>
+                <div class="tracker-step done" title="Viewing"></div>
+                <div class="tracker-step rejected" title="Rejected"></div>
+              </div>
+              <div class="tracker-label rejected">Rejected</div>
+            </td>
+            <td>Damaged beyond warranty coverage</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      © 2025 Claim Portal. All rights reserved.
+    </footer>
   </div>
 
-  <div class="table-wrapper">
-  <table>
-    <thead>
-      <tr>
-        <th>Claim ID</th>
-        <th>Item</th>
-        <th>Category</th>
-        <th>Amount ($)</th>
-        <th>Date Submitted</th>
-        <th>Status Tracker</th>
-        <th>Reason</th>
-      </tr>
-    </thead>
-    <tbody id="claimsTable">
-      <tr>
-        <td>#CLM1001</td>
-        <td>MacBook Pro</td>
-        <td>Electronics</td>
-        <td>1200</td>
-        <td>2025-11-03</td>
-        <td>
-          <div class="status-tracker">
-            <div class="tracker-step done" title="Claim Received"></div>
-            <div class="tracker-step active" title="Viewing"></div>
-            <div class="tracker-step" title="Accepted/Rejected"></div>
-          </div>
-          <div class="tracker-label active">Viewing</div>
-        </td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>#CLM1002</td>
-        <td>Refrigerator</td>
-        <td>Appliances</td>
-        <td>800</td>
-        <td>2025-10-29</td>
-        <td>
-          <div class="status-tracker">
-            <div class="tracker-step done" title="Claim Received"></div>
-            <div class="tracker-step done" title="Viewing"></div>
-            <div class="tracker-step done" title="Accepted"></div>
-          </div>
-          <div class="tracker-label done">Accepted</div>
-        </td>
-        <td></td>
-      </tr>
-      <tr>
-        <td>#CLM1003</td>
-        <td>TV 55"</td>
-        <td>Electronics</td>
-        <td>950</td>
-        <td>2025-10-22</td>
-        <td>
-          <div class="status-tracker">
-            <div class="tracker-step done" title="Claim Received"></div>
-            <div class="tracker-step done" title="Viewing"></div>
-            <div class="tracker-step rejected" title="Rejected"></div>
-          </div>
-          <div class="tracker-label rejected">Rejected</div>
-        </td>
-        <td>Damaged beyond warranty coverage</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-
-  <footer>
-    © 2025 Claim Portal. All rights reserved.
-  </footer>
-</div>
-
-<script>
-function viewDetails(claimId) {
-  alert("Viewing details for " + claimId + "...");
-}
-</script>
+  <script>
+    function viewDetails(claimId) {
+      alert("Viewing details for " + claimId + "...");
+    }
+  </script>
 </body>
 </html>
