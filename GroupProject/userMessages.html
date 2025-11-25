@@ -1,87 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Customer Dashboard - Messages</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/x-icon" href="img/logo.png">
+
+<!-- Exact same <style> block as agentMessages.html -->
+<style>
+/* paste the SAME chat-shell / conversation-* / message-* CSS from above here */
+</style>
 </head>
 
 <body class="dashboard-page">
 
-  <aside class="sidebar">
-    <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
-    <ul class="nav-links">
-      <li><a href="userDash.html" >Dashboard</a></li>
-      <li><a href="#" class="active">View Agent Messages</a></li>
-      <li><a href="userViewClaim.html">View Claims</a></li>
-      <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
-      <li><a href="userDocuments.html" id="uploadClaimBtn">Upload Claim Documents</a></li>
-      <li><a href="userProfile.html">Profile</a></li>
-      <li><a href="#">Logout</a></li>
-    </ul>
-  </aside>
+<aside class="sidebar">
+  <h2><a href="index.html" class="home-link">HomeSecure</a></h2>
+  <ul class="nav-links">
+    <li><a href="userDash.html">Dashboard</a></li>
+    <li><a href="#" class="active">Messages</a></li>
+    <li><a href="userViewClaim.html">Track Your Claim</a></li>
+    <li><a href="userFileClaim.html" id="addClaimBtn">Add New Claim</a></li>
+    <li><a href="userDocuments.html" id="uploadClaimBtn">Upload Claim Documents</a></li>
+    <li><a href="userProfile.html">Profile</a></li>
+    <li><a href="#" id="logoutBtn">Logout</a></li>
+  </ul>
+</aside>
 
 <div class="main-content">
   <div class="topbar">
-    <h1>Messages from Agent</h1>
+    <h1>Messages</h1>
     <div class="user-info">
-      Customer ID: <strong>#C12345</strong> | Logged in as: <strong>John Doe</strong>
+      Logged in as: <strong id="customerName">User</strong>
     </div>
   </div>
 
-  <div class="table-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th>Message ID</th>
-          <th>Date</th>
-          <th>Subject</th>
-          <th>Type</th>
-          <th>Preview</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="messagesTable">
-        <tr>
-          <td>#MSG1001</td>
-          <td>2025-11-02</td>
-          <td>Claim #CLM1001 Update</td>
-          <td><span class="message-type info">Info</span></td>
-          <td>Your claim is currently under review by our team.</td>
-          <td><button class="view-btn" onclick="viewMessage('#MSG1001')">View</button></td>
-        </tr>
-        <tr>
-          <td>#MSG1002</td>
-          <td>2025-10-29</td>
-          <td>Claim #CLM1002 Approved</td>
-          <td><span class="message-type info">Info</span></td>
-          <td>Your claim has been accepted and processed successfully.</td>
-          <td><button class="view-btn" onclick="viewMessage('#MSG1002')">View</button></td>
-        </tr>
-        <tr>
-          <td>#MSG1003</td>
-          <td>2025-10-23</td>
-          <td>Claim #CLM1003 Rejected</td>
-          <td><span class="message-type urgent">Urgent</span></td>
-          <td>Unfortunately, your claim has been rejected due to warranty limitations.</td>
-          <td><button class="view-btn" onclick="viewMessage('#MSG1003')">View</button></td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="chat-shell">
+    <div class="conversation-column">
+      <div class="conversation-header">
+        <h2>Your Agents</h2>
+        <p>Conversations linked to your claims</p>
+      </div>
+      <!-- Customer usually doesn’t need search, but you can keep it -->
+      <div class="conversation-search">
+        <input id="conversationSearch" type="text" placeholder="Search agents...">
+      </div>
+      <div id="conversationList" class="conversation-list"></div>
+    </div>
+
+    <div class="chat-window">
+      <div class="chat-header">
+        <div>
+          <h1 id="chatTitle">Select a conversation</h1>
+          <span id="chatSubtitle"></span>
+        </div>
+      </div>
+
+      <div id="messageList" class="message-list">
+        <div id="chatEmpty" class="chat-empty">
+          Choose an agent on the left to view your messages.
+        </div>
+      </div>
+
+      <form id="messageForm" class="message-form">
+        <textarea id="messageInput" placeholder="Type your message..." disabled></textarea>
+        <button id="sendBtn" type="submit" disabled>Send</button>
+      </form>
+    </div>
   </div>
 
-  <footer>
-    © 2025 Claim Portal. All rights reserved.
-  </footer>
+  <footer>© 2025 Claim Portal. All rights reserved.</footer>
 </div>
 
-<script>
-function viewMessage(messageId) {
-  alert("Viewing full message for " + messageId + "...");
-}
-</script>
+<script type="module" src="logout.js"></script>
+<script type="module" src="customer_messages.js"></script>
 </body>
 </html>
