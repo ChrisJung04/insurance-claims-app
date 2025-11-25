@@ -1,12 +1,25 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import {
-  getAuth, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
+  initializeApp,
+  getApp,
+  getApps,
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+
 import {
-  getFirestore, connectFirestoreEmulator,
-  doc, setDoc, getDoc, addDoc, collection,
-  serverTimestamp, query, orderBy, onSnapshot
+  getFirestore,
+  collection,
+  query,
+  where,
+  onSnapshot,
+  addDoc,
+  doc,
+  setDoc,
+  serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
@@ -14,122 +27,208 @@ const firebaseConfig = {
   projectId: "house-inventory-manager-a0c6f",
 };
 
-const app  = initializeApp(firebaseConfig);
+let app;
+if (!getApps().length) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApp();
+}
+
+const db = getFirestore(app);
 const auth = getAuth(app);
-const db   = getFirestore(app);
 
-if (["localhost", "127.0.0.1"].includes(location.hostname)) {
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
-  console.log("Firestore Emulator connected");
+const searchInput = document.getElementById("conversationSearch");
+const listEl = document.getElementById("conversationList");
+const chatTitleEl = document.getElementById("chatTitle");
+const chatSubtitleEl = document.getElementById("chatSubtitle");
+const messageListEl = document.getElementById("messageList");
+const chatEmptyEl = document.getElementById("chatEmpty");
+const messageForm = document.getElementById("messageForm");
+const messageInput = document.getElementById("messageInput");
+const sendBtn = document.getElementById("sendBtn");
+
+let currentAgent = null;
+let allCustomers = [];
+let filteredCustomers = [];
+let activeCustomer = null;
+let messagesUnsub = null;
+let activeConversationId = null;
+
+function getConversationId(a, c) {
+  return a < c ? `${a}_${c}` : `${c}_${a}`;
 }
 
-const customerCards    = document.querySelectorAll('.customer-card');
-const chatCustomerName = document.getElementById('chatCustomerName');
-const chatCustomerId   = document.getElementById('chatCustomerId');
-const messageList      = document.getElementById('messageList');
-const messageInput     = document.getElementById('messageInput');
-const messageForm      = document.getElementById('messageForm');
-
-let activeCustomer = { id: 'CUST001', name: 'John Doe' };
-let unsubMessages = null;  
-let agent = { uid: null, name: null, email: null };
-
-function threadIdFor(agentUid, customerId) {
-  return `agent:${agentUid}__customer:${customerId}`;
-}
-
-function renderMessage({ senderType, text }) {
-  const el = document.createElement('div');
-  el.className = `message ${senderType === 'agent' ? 'agent' : 'customer'}`;
-  el.textContent = text;
-  messageList.appendChild(el);
-  messageList.scrollTop = messageList.scrollHeight;
-}
-
-function clearMessages() {
-  messageList.innerHTML = '';
-}
-
-function listenToThread(agentUid, customer) {
-  if (unsubMessages) {
-    unsubMessages();
-    unsubMessages = null;
-  }
-
-  const tid = threadIdFor(agentUid, customer.id);
-
-  const threadRef = doc(db, "threads", tid);
-  setDoc(threadRef, {
-    type: "agent-customer",
-    agentUid,
-    customerId: customer.id,
-    customerName: customer.name,
-    updatedAt: serverTimestamp()
-  }, { merge: true }).catch(console.error);
-
-  const msgsRef = collection(db, "threads", tid, "messages");
-  const q = query(msgsRef, orderBy("createdAt", "asc"));
-
-  clearMessages();
-  unsubMessages = onSnapshot(q, (snap) => {
-    clearMessages();
-    snap.forEach((docSnap) => {
-      const m = docSnap.data();
-      renderMessage(m);
-    });
-  }, (err) => console.error("onSnapshot error:", err));
-}
-
-async function sendMessage(text) {
-  if (!agent.uid) return;
-  const tid = threadIdFor(agent.uid, activeCustomer.id);
-  const msgsRef = collection(db, "threads", tid, "messages");
-
-  await addDoc(msgsRef, {
-    text,
-    senderType: "agent",         
-    senderUid: agent.uid,         
-    createdAt: serverTimestamp()
-  });
-
-  await setDoc(doc(db, "threads", tid), {
-    updatedAt: serverTimestamp()
-  }, { merge: true });
-}
-
-customerCards.forEach(card => {
-  card.addEventListener('click', () => {
-    customerCards.forEach(c => c.classList.remove('active'));
-    card.classList.add('active');
-
-    activeCustomer = { id: card.dataset.id, name: card.dataset.name };
-    chatCustomerName.textContent = activeCustomer.name;
-    chatCustomerId.textContent   = `Customer ID: ${activeCustomer.id}`;
-
-    if (agent.uid) {
-      listenToThread(agent.uid, activeCustomer);
-    }
-  });
+onAuthStateChanged(auth, (user) => {
+  if (!user) return;
+  currentAgent = user;
+  loadCustomers();
 });
 
-messageForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const text = messageInput.value.trim();
-  if (!text || !agent.uid) return;
+function loadCustomers() {
+  const usersRef = collection(db, "users");
+  const q = query(usersRef, where("role", "==", "customer"));
+  onSnapshot(q, (snap) => {
+    allCustomers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    allCustomers.sort((a, b) =>
+      (a.name || "").localeCompare(b.name || "")
+    );
+    filteredCustomers = allCustomers;
+    renderList();
+  });
+}
 
-  await sendMessage(text);
-  messageInput.value = "";
-});
-
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    console.warn("No user signed in. Messages will not send.");
+function renderList() {
+  listEl.innerHTML = "";
+  if (!filteredCustomers.length) {
+    const empty = document.createElement("div");
+    empty.className = "conversation-card";
+    empty.textContent = "No customers found.";
+    listEl.appendChild(empty);
     return;
   }
 
-  agent.uid   = user.uid;
-  agent.email = user.email || null;
-  agent.name  = user.displayName || "Agent";
+  filteredCustomers.forEach((cust) => {
+    const card = document.createElement("div");
+    card.className = "conversation-card";
+    if (activeCustomer && activeCustomer.id === cust.id) {
+      card.classList.add("active");
+    }
 
-  listenToThread(agent.uid, activeCustomer);
+    const initials =
+      (cust.name || cust.email || "?")
+        .split(" ")
+        .map((x) => x[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+
+    card.innerHTML = `
+      <div class="conversation-avatar">${initials}</div>
+      <div class="conversation-main">
+        <div class="conversation-name">${cust.name || "Customer"}</div>
+        <div class="conversation-meta">${cust.email || cust.id}</div>
+      </div>
+    `;
+
+    card.addEventListener("click", () => selectCustomer(cust));
+    listEl.appendChild(card);
+  });
+}
+
+function selectCustomer(cust) {
+  activeCustomer = cust;
+
+  document
+    .querySelectorAll(".conversation-card")
+    .forEach((el) => el.classList.remove("active"));
+  const activeCard = Array.from(
+    document.querySelectorAll(".conversation-card")
+  ).find((el) => el.textContent.includes(cust.name || cust.email || ""));
+  activeCard?.classList.add("active");
+
+  chatTitleEl.textContent = cust.name || "Customer";
+  chatSubtitleEl.textContent = cust.email || cust.id;
+
+  messageInput.disabled = false;
+  sendBtn.disabled = false;
+
+  openConversation();
+}
+
+function openConversation() {
+  if (!currentAgent || !activeCustomer) return;
+
+  const convId = getConversationId(currentAgent.uid, activeCustomer.id);
+  activeConversationId = convId;
+
+  if (messagesUnsub) messagesUnsub();
+
+  const messagesRef = collection(db, "conversations", convId, "messages");
+  const q = query(messagesRef);
+
+  chatEmptyEl.style.display = "none";
+  messageListEl.innerHTML = "";
+
+  messagesUnsub = onSnapshot(q, (snap) => {
+    messageListEl.innerHTML = "";
+
+    if (snap.empty) {
+      chatEmptyEl.style.display = "flex";
+      return;
+    }
+
+    chatEmptyEl.style.display = "none";
+
+    snap.docs
+      .slice()
+      .sort((a, b) => {
+        const ta = a.data().createdAt?.seconds || 0;
+        const tb = b.data().createdAt?.seconds || 0;
+        return ta - tb;
+      })
+      .forEach((d) => {
+        const m = d.data();
+        const div = document.createElement("div");
+        div.className =
+          "message " + (m.senderRole === "agent" ? "agent" : "customer");
+        div.innerHTML = `
+          <div>${m.text}</div>
+          <div class="message-meta">
+            ${m.senderRole === "agent" ? "You" : activeCustomer.name || "Customer"}
+          </div>
+        `;
+        messageListEl.appendChild(div);
+      });
+
+    messageListEl.scrollTop = messageListEl.scrollHeight;
+  });
+}
+
+messageForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = messageInput.value.trim();
+  if (!text || !currentAgent || !activeCustomer) return;
+
+  const convId =
+    activeConversationId ||
+    getConversationId(currentAgent.uid, activeCustomer.id);
+
+  const messagesRef = collection(db, "conversations", convId, "messages");
+  const convRef = doc(db, "conversations", convId);
+
+  await addDoc(messagesRef, {
+    senderId: currentAgent.uid,
+    senderRole: "agent",
+    text,
+    createdAt: serverTimestamp(),
+  });
+
+  await setDoc(
+    convRef,
+    {
+      agentId: currentAgent.uid,
+      agentName:
+        currentAgent.displayName || currentAgent.email || "Agent",
+      customerId: activeCustomer.id,
+      customerName: activeCustomer.name || "",
+      lastMessage: text,
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+
+  messageInput.value = "";
+});
+
+searchInput.addEventListener("input", () => {
+  const term = searchInput.value.toLowerCase();
+  filteredCustomers = allCustomers.filter((c) => {
+    const name = (c.name || "").toLowerCase();
+    const email = (c.email || "").toLowerCase();
+    const id = (c.id || "").toLowerCase();
+    return (
+      name.includes(term) || email.includes(term) || id.includes(term)
+    );
+  });
+  renderList();
 });
