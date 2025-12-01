@@ -1,36 +1,50 @@
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import {
-  getFirestore, connectFirestoreEmulator,
-  collection, query, orderBy, onSnapshot,
-  addDoc, updateDoc, doc, getDoc, serverTimestamp
+  initializeApp,
+  getApp,
+  getApps
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  query,
+  orderBy,
+  onSnapshot,
+  addDoc,
+  updateDoc,
+  doc,
+  getDoc,
+  serverTimestamp,
+  where
 } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore.js";
-import {
-  getAuth, onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.13.2/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCELBwpHelzKUWrCir8OMsIH6PGySsaoD8",
   authDomain: "house-inventory-manager-a0c6f.firebaseapp.com",
-  projectId: "house-inventory-manager-a0c6f",
+  projectId: "house-inventory-manager-a0c6f"
 };
 
-
-const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
-const auth = getAuth(app);
-
-
-if (["localhost", "127.0.0.1"].includes(location.hostname)) {
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
-  console.log("✅ Using Firestore Emulator");
+let app;
+if (!getApps().length) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApp();
 }
 
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-(async function initGreeting() {
+let currentAgentId = null;
+let claimsUnsubscribe = null;
+
+(function initGreeting() {
   const el = document.getElementById("welcomeTitle");
-  if (!el) return; 
+  if (!el) return;
 
   onAuthStateChanged(auth, async (user) => {
     if (!user) {
@@ -40,95 +54,162 @@ if (["localhost", "127.0.0.1"].includes(location.hostname)) {
 
     let display = user.displayName || (user.email ? user.email.split("@")[0] : null);
 
-   
     try {
       const profileRef = doc(db, "users", user.uid);
       const snap = await getDoc(profileRef);
       if (snap.exists() && snap.data().name) {
         display = snap.data().name;
       }
-    } catch (e) {
-      console.warn("Could not read user profile:", e);
-    }
+    } catch (e) {}
 
     el.textContent = `Welcome, ${display || "Agent"}!`;
   });
 })();
 
-
-const COL = "agent_requests";
+const COL = "claims";
 const FIELDS = {
-  claimId:   "agent_request_id",  
-  customer:  "customer_name",     
-  item:      "item_name",        
-  status:    "status",           
-  createdAt: "request_date",    
+  claimId: "claim_id",
+  customer: "customer_name",
+  item: "item_name",
+  status: "status",
+  createdAt: "date_submitted"
 };
 
-
 const tbody = document.getElementById("claimsBody");
+const assignedEl = document.getElementById("assignedCount");
+const pendingEl = document.getElementById("pendingCount");
+const evidenceEl = document.getElementById("evidenceCount");
 
+function startClaimsListener(agentUid) {
+  const colRef = collection(db, COL);
+  const qClaims = query(
+    colRef,
+    where("assigned_agent", "==", agentUid),
+    orderBy(FIELDS.createdAt, "desc")
+  );
 
-const colRef = collection(db, COL);
-const q = query(colRef, orderBy(FIELDS.createdAt, "desc"));
+  if (claimsUnsubscribe) claimsUnsubscribe();
 
-onSnapshot(q, (snap) => {
-  tbody && (tbody.innerHTML = "");
+  claimsUnsubscribe = onSnapshot(qClaims, (snap) => {
+    if (tbody) tbody.innerHTML = "";
+
+    let totalAssigned = 0;
+    let pending = 0;
+
+    snap.forEach((d) => {
+      const r = d.data();
+
+      totalAssigned += 1;
+
+      const claimId = r[FIELDS.claimId] ?? d.id.slice(0, 6);
+      const customer = r[FIELDS.customer] ?? "—";
+      const item = r[FIELDS.item] ?? "—";
+      const status = r[FIELDS.status] ?? "Submitted";
+      const pendingAction = r.agentPendingAction === true;
+
+      if (status === "Submitted" || status === "Under Review") {
+        pending += 1;
+      }
+
+      const approveDisabled = status === "Approved" || pendingAction;
+      const rejectDisabled = status === "Rejected" || pendingAction;
+
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${claimId}</td>
+        <td>${customer}</td>
+        <td>${item}</td>
+        <td class="status-cell">${status}</td>
+        <td>
+          <button class="approve-btn${approveDisabled ? " disabled" : ""}" data-id="${d.id}" ${approveDisabled ? "disabled" : ""}>Approve</button>
+          <button class="reject-btn${rejectDisabled ? " disabled" : ""}" data-id="${d.id}" ${rejectDisabled ? "disabled" : ""}>Reject</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    if (assignedEl) assignedEl.textContent = String(totalAssigned);
+    if (pendingEl) pendingEl.textContent = String(pending);
+  });
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (!user) {
+    currentAgentId = null;
+    if (tbody) tbody.innerHTML = "";
+    if (assignedEl) assignedEl.textContent = "0";
+    if (pendingEl) pendingEl.textContent = "0";
+    return;
+  }
+  currentAgentId = user.uid;
+  startClaimsListener(user.uid);
+});
+
+const claimItemsRef = collection(db, "claim_items");
+
+onSnapshot(claimItemsRef, (snap) => {
+  if (!evidenceEl) return;
+
+  const claimIdsWithEvidence = new Set();
+
   snap.forEach((d) => {
     const r = d.data();
-
-   
-    const claimId  = r[FIELDS.claimId] ?? d.id.slice(0, 6);
-    const customer = r[FIELDS.customer] ?? "—";
-    const item     = r[FIELDS.item] ?? "—";
-    const status   = r[FIELDS.status] ?? "Submitted";
-
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td>${claimId}</td>
-      <td>${customer}</td>
-      <td>${item}</td>
-      <td>${status}</td>
-      <td>
-        <button class="review-btn"  data-id="${d.id}">Review</button>
-        <button class="approve-btn" data-id="${d.id}">Approve</button>
-        <button class="reject-btn"  data-id="${d.id}">Reject</button>
-        <button class="status-btn"  data-id="${d.id}">Update Status</button>
-      </td>
-    `;
-    tbody?.appendChild(tr);
+    if (r.claim_id !== undefined && r.claim_id !== null) {
+      claimIdsWithEvidence.add(r.claim_id);
+    }
   });
+
+  evidenceEl.textContent = String(claimIdsWithEvidence.size);
 });
 
-
-tbody?.addEventListener("click", async (e) => {
+tbody.addEventListener("click", async (e) => {
   const t = e.target;
   if (!(t instanceof HTMLElement)) return;
-  const id = t.getAttribute("data-id");
-  if (!id) return;
 
-  const ref = doc(db, COL, id);
+  const id = t.getAttribute("data-id");
+  const row = t.closest("tr");
+  const statusCell = row ? row.querySelector(".status-cell") : null;
+  const currentStatus = statusCell ? statusCell.textContent.trim() : null;
+  const ref = id ? doc(db, COL, id) : null;
+
+  if (!currentAgentId && (t.classList.contains("approve-btn") || t.classList.contains("reject-btn"))) {
+    alert("You must be logged in as an agent to take action.");
+    return;
+  }
 
   if (t.classList.contains("approve-btn")) {
-    await updateDoc(ref, { [FIELDS.status]: "Approved" });
-  } else if (t.classList.contains("reject-btn")) {
-    await updateDoc(ref, { [FIELDS.status]: "Rejected" });
-  } else if (t.classList.contains("status-btn")) {
-    const next = prompt("Enter status (Submitted, Under Review, Approved, Rejected):");
-    if (next && next.trim()) {
-      await updateDoc(ref, { [FIELDS.status]: next.trim() });
+    if (!ref || currentStatus === "Approved") return;
+    try {
+      await updateDoc(ref, { agentPendingAction: true });
+      await addDoc(collection(db, "agent_actions"), {
+        claimId: id,
+        agentId: currentAgentId,
+        agentDecision: "approved",
+        agentReason: "",
+        status: "pending",
+        timestamp: serverTimestamp()
+      });
+    } catch (err) {
+      await updateDoc(ref, { agentPendingAction: false });
+    }
+    return;
+  }
+
+  if (t.classList.contains("reject-btn")) {
+    if (!ref || currentStatus === "Rejected") return;
+    const reason = prompt("Enter reason for rejecting this claim (optional):") || "";
+    try {
+      await updateDoc(ref, { agentPendingAction: true });
+      await addDoc(collection(db, "agent_actions"), {
+        claimId: id,
+        agentId: currentAgentId,
+        agentDecision: "rejected",
+        agentReason: reason,
+        status: "pending",
+        timestamp: serverTimestamp()
+      });
+    } catch (err) {
+      await updateDoc(ref, { agentPendingAction: false });
     }
   }
-});
-
-
-document.getElementById("seedBtn")?.addEventListener("click", async () => {
-  const ref = await addDoc(colRef, {
-    [FIELDS.claimId]: Math.floor(200 + Math.random() * 800),
-    [FIELDS.customer]: "Test Customer",
-    [FIELDS.item]: "Test Item",
-    [FIELDS.status]: "Submitted",
-    [FIELDS.createdAt]: serverTimestamp(),
-  });
-  console.log("Seeded claim:", ref.id);
 });
