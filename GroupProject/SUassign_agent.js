@@ -1,3 +1,4 @@
+// Author: bnoor-22
 import { db } from './firebaseInit.js';
 import { collection, getDocs, updateDoc, doc, query, where } from 'https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js';
 

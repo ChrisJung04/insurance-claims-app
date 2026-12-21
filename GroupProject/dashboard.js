@@ -1,3 +1,4 @@
+// Author: Tyler Skipworth
 const filterBtn = document.getElementById("applyFilterBtn");
 const filterSelect = document.getElementById("filterStatus");
 const searchInput = document.getElementById("searchInput");

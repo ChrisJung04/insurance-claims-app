@@ -1,3 +1,6 @@
+// Agent messaging: lists customers and opens a live chat thread with each one.
+// Author: Chris Jung
+
 import {
   initializeApp,
   getApp,
@@ -54,6 +57,7 @@ let activeCustomer = null;
 let messagesUnsub = null;
 let activeConversationId = null;
 
+// Both sides build the same ID from the two UIDs, so agent and customer read one shared thread
 function getConversationId(a, c) {
   return a < c ? `${a}_${c}` : `${c}_${a}`;
 }
@@ -102,13 +106,21 @@ function renderList() {
         .slice(0, 2)
         .toUpperCase();
 
-    card.innerHTML = `
-      <div class="conversation-avatar">${initials}</div>
-      <div class="conversation-main">
-        <div class="conversation-name">${cust.name || "Customer"}</div>
-        <div class="conversation-meta">${cust.email || cust.id}</div>
-      </div>
-    `;
+    const avatar = document.createElement("div");
+    avatar.className = "conversation-avatar";
+    avatar.textContent = initials;
+
+    const main = document.createElement("div");
+    main.className = "conversation-main";
+    const nameEl = document.createElement("div");
+    nameEl.className = "conversation-name";
+    nameEl.textContent = cust.name || "Customer";
+    const metaEl = document.createElement("div");
+    metaEl.className = "conversation-meta";
+    metaEl.textContent = cust.email || cust.id;
+    main.append(nameEl, metaEl);
+
+    card.append(avatar, main);
 
     card.addEventListener("click", () => selectCustomer(cust));
     listEl.appendChild(card);
@@ -171,12 +183,14 @@ function openConversation() {
         const div = document.createElement("div");
         div.className =
           "message " + (m.senderRole === "agent" ? "agent" : "customer");
-        div.innerHTML = `
-          <div>${m.text}</div>
-          <div class="message-meta">
-            ${m.senderRole === "agent" ? "You" : activeCustomer.name || "Customer"}
-          </div>
-        `;
+        // textContent, not innerHTML, so a message can't inject markup or scripts
+        const textEl = document.createElement("div");
+        textEl.textContent = m.text;
+        const metaEl = document.createElement("div");
+        metaEl.className = "message-meta";
+        metaEl.textContent =
+          m.senderRole === "agent" ? "You" : activeCustomer.name || "Customer";
+        div.append(textEl, metaEl);
         messageListEl.appendChild(div);
       });
 
@@ -203,6 +217,7 @@ messageForm.addEventListener("submit", async (e) => {
     createdAt: serverTimestamp(),
   });
 
+  // Conversation summary for the inbox list
   await setDoc(
     convRef,
     {

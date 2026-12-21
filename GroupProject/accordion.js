@@ -1,3 +1,4 @@
+// Author: Tyler Skipworth
 
 document.addEventListener('DOMContentLoaded', () => {
   const faqs = document.querySelectorAll('.faq');

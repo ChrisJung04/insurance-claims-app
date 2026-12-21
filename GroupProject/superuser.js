@@ -1,3 +1,4 @@
+// Author: bnoor-22
 
 // Handles all 4 superuser pages:
 // 1. Overview Dashboard (superDash.html)

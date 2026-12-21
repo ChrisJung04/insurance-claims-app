@@ -1,3 +1,4 @@
+// Author: bnoor-22
 /**
  * apply-role.js
  * Handles role application submissions with validation and duplicate checking

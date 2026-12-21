@@ -1,3 +1,7 @@
+// Claim review page: shows pending claims with their evidence photo and lets
+// the agent approve or reject them.
+// Author: Chris Jung
+
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import {
@@ -41,6 +45,14 @@ const modalImg = document.getElementById("claimImage");
 const modalDesc = document.getElementById("claimDescription");
 
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 function fmtDate(ts) {
   if (!ts?.toDate) return "—";
   const d = ts.toDate();
@@ -65,11 +77,11 @@ function closeModal() {
 
 window.closeModal = closeModal;
 
-
+// Claims still waiting on a decision, newest first
 const colRef = collection(db, COL);
 const q = query(
   colRef,
-  where(FIELDS.status, "in", ["Pending", "Submitted"]), 
+  where(FIELDS.status, "in", ["Pending", "Submitted"]),
   orderBy(FIELDS.submittedAt, "desc")
 );
 
@@ -83,13 +95,13 @@ onSnapshot(q, (snap) => {
     const name   = r[FIELDS.customer] ?? "—";
     const date   = fmtDate(r[FIELDS.submittedAt]);
     const issue  = r[FIELDS.issue] ?? "—";
-    const img    = r[FIELDS.image] ?? ""; 
+    const img    = r[FIELDS.image] ?? "";
 
     tr.innerHTML = `
-      <td>${code}</td>
-      <td>${name}</td>
-      <td>${date}</td>
-      <td>${issue}</td>
+      <td>${escapeHtml(code)}</td>
+      <td>${escapeHtml(name)}</td>
+      <td>${escapeHtml(date)}</td>
+      <td>${escapeHtml(issue)}</td>
       <td>
         <button class="view-btn" data-id="${d.id}">View</button>
       </td>
@@ -99,7 +111,7 @@ onSnapshot(q, (snap) => {
       </td>
     `;
 
-   
+
     tr.querySelector(".view-btn")?.addEventListener("click", () => {
       openModal(img, issue);
     });

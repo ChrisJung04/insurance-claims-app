@@ -1,3 +1,6 @@
+// Agent profile page: loads and saves the agent's record in the users collection.
+// Author: Chris Jung
+
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.2/firebase-app.js";
 import {
@@ -18,10 +21,15 @@ const app  = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db   = getFirestore(app);
 
+// Use the local Firebase emulators when running on this machine
 if (["localhost","127.0.0.1"].includes(location.hostname)) {
-  try { connectAuthEmulator(auth, "http://127.0.0.1:9099"); } catch {}
+  try {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099");
+  } catch {
+    // Already connected after a hot reload
+  }
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
-  console.log("✅ Using Firebase emulators");
+  console.log("Using Firebase emulators");
 }
 
 const form       = document.getElementById("profileForm");
@@ -111,6 +119,7 @@ onAuthStateChanged(auth, async (user) => {
 
   const existing = await loadUserDoc(user.uid);
 
+  // First visit: create the agent's users record
   if (!existing) {
     await setDoc(doc(db, "users", user.uid), {
       role: "agent",

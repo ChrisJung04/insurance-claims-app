@@ -1,3 +1,4 @@
+// Author: Tyler Skipworth
 const form = document.getElementById("claimForm");
 const priceInput = document.getElementById("itemPrice");
 

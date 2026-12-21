@@ -1,3 +1,7 @@
+// Agent dashboard: lists the claims assigned to the signed-in agent and sends
+// approve/reject decisions to a supervisor for final sign-off.
+// Author: Chris Jung
+
 import {
   initializeApp,
   getApp,
@@ -60,7 +64,9 @@ let claimsUnsubscribe = null;
       if (snap.exists() && snap.data().name) {
         display = snap.data().name;
       }
-    } catch (e) {}
+    } catch (e) {
+      // No profile record yet; keep the name from the auth account
+    }
 
     el.textContent = `Welcome, ${display || "Agent"}!`;
   });
@@ -80,6 +86,15 @@ const assignedEl = document.getElementById("assignedCount");
 const pendingEl = document.getElementById("pendingCount");
 const evidenceEl = document.getElementById("evidenceCount");
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Live listener on this agent's claims, newest first
 function startClaimsListener(agentUid) {
   const colRef = collection(db, COL);
   const qClaims = query(
@@ -116,10 +131,10 @@ function startClaimsListener(agentUid) {
 
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${claimId}</td>
-        <td>${customer}</td>
-        <td>${item}</td>
-        <td class="status-cell">${status}</td>
+        <td>${escapeHtml(claimId)}</td>
+        <td>${escapeHtml(customer)}</td>
+        <td>${escapeHtml(item)}</td>
+        <td class="status-cell">${escapeHtml(status)}</td>
         <td>
           <button class="approve-btn${approveDisabled ? " disabled" : ""}" data-id="${d.id}" ${approveDisabled ? "disabled" : ""}>Approve</button>
           <button class="reject-btn${rejectDisabled ? " disabled" : ""}" data-id="${d.id}" ${rejectDisabled ? "disabled" : ""}>Reject</button>
@@ -145,6 +160,7 @@ onAuthStateChanged(auth, (user) => {
   startClaimsListener(user.uid);
 });
 
+// Count claims that have at least one evidence item attached
 const claimItemsRef = collection(db, "claim_items");
 
 onSnapshot(claimItemsRef, (snap) => {
@@ -177,6 +193,8 @@ tbody.addEventListener("click", async (e) => {
     return;
   }
 
+  // Agent decisions go to agent_actions for supervisor approval. The claim is
+  // flagged as pending so its buttons stay disabled until the supervisor acts.
   if (t.classList.contains("approve-btn")) {
     if (!ref || currentStatus === "Approved") return;
     try {
